@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhesh Girase | Robotics & AI Portfolio</title>
+    <meta name="description" content="Portfolio of Siddhesh Girase - MS Robotics at Georgia Tech, AI/ML Engineer.">
+    
+    <!-- Tailwind CSS (via CDN for instant setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        primary: {
+                            400: '#38bdf8', // Light Blue
+                            500: '#0ea5e9', // Blue
+                            600: '#0284c7', // Dark Blue
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #020617; /* Slate 950 */
+            color: #f8fafc; /* Slate 50 */
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-mono text-xl font-bold text-primary-400 tracking-tighter">
+                        &lt;SG /&gt;
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">About</a>
+                    <a href="#experience" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Experience</a>
+                    <a href="#projects" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Projects</a>
+                    <a href="#publications" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Publications</a>
+                    <a href="#contact" class="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-500 transition shadow-lg shadow-primary-500/20">Contact Me</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card absolute w-full border-t border-slate-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">About</a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Experience</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Projects</a>
+                <a href="#publications" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Publications</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-primary-400 hover:text-primary-300">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse lg:flex-row items-center">
+            <div class="lg:w-1/2 text-center lg:text-left mt-10 lg:mt-0">
+                <p class="font-mono text-primary-400 mb-4">Hello, my name is</p>
+                <h1 class="text-5xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
+                    Siddhesh Girase.
+                </h1>
+                <h2 class="text-3xl lg:text-5xl font-bold text-slate-400 mb-8">
+                    I build intelligent robots & AI systems.
+                </h2>
+                <p class="text-lg text-slate-400 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    MS Robotics Candidate at <strong>Georgia Tech</strong>. Specializing in Deep Learning, Computer Vision, and Navigation Systems. Formerly Research Engineer at IIT Bombay and Lead SDE at AFour Technologies.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#projects" class="px-8 py-3 bg-transparent border-2 border-primary-500 text-primary-400 font-semibold rounded hover:bg-primary-500/10 transition">
+                        Check out my work
+                    </a>
+                    <a href="mailto:career.siddhesh@gmail.com" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded hover:bg-primary-500 transition shadow-lg shadow-primary-500/25">
+                        Get in touch
+                    </a>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="mt-10 flex gap-6 justify-center lg:justify-start text-2xl text-slate-400">
+                    <a href="#" target="_blank" class="hover:text-white transition transform hover:-translate-y-1"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" target="_blank" class="hover:text-white transition transform hover:-translate-y-1"><i class="fab fa-github"></i></a>
+                    <a href="mailto:career.siddhesh@gmail.com" class="hover:text-white transition transform hover:-translate-y-1"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <!-- Hero Image / Avatar Placeholder -->
+            <div class="lg:w-1/2 flex justify-center lg:justify-end relative">
+                <div class="relative w-64 h-64 lg:w-96 lg:h-96 group">
+                    <div class="absolute inset-0 bg-primary-500 rounded-2xl rotate-6 opacity-20 group-hover:rotate-12 transition duration-300"></div>
+                    <div class="absolute inset-0 bg-slate-800 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl">
+                        <!-- REPLACE THIS URL WITH YOUR PHOTO -->
+                        <img src="https://ui-avatars.com/api/?name=Siddhesh+Girase&background=0f172a&color=38bdf8&size=512&font-size=0.33" alt="Siddhesh Girase" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-8 flex items-center">
+                <span class="text-primary-500 mr-2">01.</span> About Me
+                <span class="ml-4 h-px bg-slate-700 flex-grow max-w-xs"></span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="md:col-span-2 text-slate-400 leading-relaxed space-y-4">
+                    <p>
+                        I am currently pursuing my <strong>Master of Science in Robotics</strong> at the <strong>Georgia Institute of Technology</strong> (GPA 4.0/4.0), expected to graduate in August 2027. My passion lies at the intersection of perception, planning, and learning for autonomous systems.
+                    </p>
+                    <p>
+                        Previously, I worked as a <strong>Research Engineer at IIT Bombay</strong>, developing offline trajectory estimation systems for GPS-denied environments. Before that, I was a Lead SDE at AFour Technologies, architecting Generative AI pipelines on AWS and GCP.
+                    </p>
+                    <p>
+                        I have a strong foundation in both software engineering and robotics theory, with published patents and papers in navigation systems.
+                    </p>
+                    
+                    <div class="pt-4">
+                        <h3 class="text-white font-semibold mb-4">Core Technologies:</h3>
+                        <ul class="grid grid-cols-2 gap-2 font-mono text-sm">
+                            <li class="flex items-center"><i class="fas fa-caret-right text-primary-400 mr-2"></i> Python / C++</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-primary-400 mr-2"></i> PyTorch / TensorFlow</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-primary-400 mr-2"></i> ROS2 / Gazebo</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-primary-400 mr-2"></i> AWS / GCP / Docker</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-primary-400 mr-2"></i> SLAM / EKF</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-primary-400 mr-2"></i> Generative AI / RAG</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Education Card -->
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-xl hover:shadow-xl hover:shadow-primary-500/10 transition">
+                        <i class="fas fa-graduation-cap text-3xl text-primary-400 mb-4"></i>
+                        <h3 class="text-white font-bold text-lg">Georgia Tech</h3>
+                        <p class="text-primary-400 text-sm">MS in Robotics</p>
+                        <p class="text-slate-500 text-xs mt-1">2025 - 2027 (Exp)</p>
+                        <p class="text-slate-400 text-sm mt-3">GPA: 4.0/4.0</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl hover:shadow-xl hover:shadow-primary-500/10 transition">
+                        <i class="fas fa-university text-3xl text-primary-400 mb-4"></i>
+                        <h3 class="text-white font-bold text-lg">VIT Pune</h3>
+                        <p class="text-primary-400 text-sm">B.Tech Electronics</p>
+                        <p class="text-slate-500 text-xs mt-1">Graduated 2019</p>
+                        <p class="text-slate-400 text-sm mt-3">CGPA: 8.61/10.0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center justify-end">
+                <span class="mr-4 h-px bg-slate-700 flex-grow max-w-xs"></span>
+                Experience <span class="text-primary-500 ml-2">.02</span>
+            </h2>
+
+            <div class="space-y-12 relative border-l border-slate-800 ml-4 md:ml-0">
+                
+                <!-- Job 1 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:flex items-center justify-between md:flex-row-reverse group">
+                        <!-- Timeline Dot -->
+                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-primary-500 rounded-full border-4 border-slate-900 group-hover:scale-125 transition"></div>
+                        
+                        <div class="md:w-[45%] mb-2 md:mb-0 text-right md:text-left md:pr-12">
+                            <span class="font-mono text-primary-400 text-sm">Sep 2024 - Present</span>
+                        </div>
+                        <div class="md:w-[45%] glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
+                            <h3 class="text-xl font-bold text-white">Research Engineer (Robotics/AI)</h3>
+                            <h4 class="text-primary-400 mb-4">Indian Institute of Technology, Bombay</h4>
+                            <ul class="list-disc list-inside text-slate-400 text-sm space-y-2">
+                                <li>Extending Strapdown Inertial Navigation Systems (SINS) for offline trajectory estimation in GPS-denied environments.</li>
+                                <li>Developed Python applications integrating MATLAB backend for 95% accurate trajectory estimates.</li>
+                                <li>Implemented EKF and Lagrangian Multipliers for robust state dynamics.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:flex items-center justify-between group">
+                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition"></div>
+                        
+                        <div class="md:w-[45%] mb-2 md:mb-0 md:text-right md:pr-12">
+                            <h3 class="text-xl font-bold text-white">Lead SDE (AI/ML)</h3>
+                            <h4 class="text-primary-400 mb-4">AFour Technologies</h4>
+                            <ul class="list-disc list-inside text-slate-400 text-sm space-y-2 text-left md:text-right" dir="auto">
+                                <li>Led R&D in Generative AI, deploying LLMs on AWS SageMaker and GCP Vertex AI.</li>
+                                <li>Architected end-to-end ML pipelines using Docker and AWS ECR.</li>
+                                <li>Served as primary technical point of contact for US-based clients.</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-[45%] md:pl-12">
+                            <span class="font-mono text-slate-500 text-sm">Jan 2023 - Aug 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:flex items-center justify-between md:flex-row-reverse group">
+                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition"></div>
+                        
+                        <div class="md:w-[45%] mb-2 md:mb-0 text-right md:text-left md:pr-12">
+                            <span class="font-mono text-slate-500 text-sm">Jan 2019 - Jan 2023</span>
+                        </div>
+                        <div class="md:w-[45%] glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
+                            <h3 class="text-xl font-bold text-white">Engineer II (AI/ML)</h3>
+                            <h4 class="text-primary-400 mb-4">Seagate Technology</h4>
+                            <ul class="list-disc list-inside text-slate-400 text-sm space-y-2">
+                                <li>Created NLP-based log analysis tools for failure identification.</li>
+                                <li>Developed CV models for wafer misalignment detection (FPR < 5%).</li>
+                                <li>Led prognostic analytics for SSD reliability prediction.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-primary-500 mr-2">03.</span> Featured Projects
+                <span class="ml-4 h-px bg-slate-700 flex-grow max-w-xs"></span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="glass-card rounded-xl overflow-hidden hover:transform hover:-translate-y-2 transition duration-300 flex flex-col">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center border-b border-slate-700 relative overflow-hidden group">
+                        <!-- Placeholder for Project Image -->
+                        <i class="fas fa-robot text-6xl text-slate-600 group-hover:text-primary-500 transition"></i>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                             <!-- LINK TO VIDEO HERE -->
+                            <a href="#" class="mx-2 p-3 bg-red-600 rounded-full text-white hover:bg-red-500 transition" title="Watch Demo"><i class="fas fa-play"></i></a>
+                             <!-- LINK TO GITHUB HERE -->
+                            <a href="#" class="mx-2 p-3 bg-slate-700 rounded-full text-white hover:bg-slate-600 transition" title="View Code"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-2">TurtleBot3 Maze Navigation</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Investigated robust perception algorithms for sign-detection in unstructured environments and navigating a maze using ROS2 Humble.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mt-auto">
+                            <span>ROS2</span>
+                            <span>Python</span>
+                            <span>OpenCV</span>
+                            <span>Robotics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-xl overflow-hidden hover:transform hover:-translate-y-2 transition duration-300 flex flex-col">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center border-b border-slate-700 relative overflow-hidden group">
+                        <i class="fas fa-brain text-6xl text-slate-600 group-hover:text-primary-500 transition"></i>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <a href="#" class="mx-2 p-3 bg-red-600 rounded-full text-white hover:bg-red-500 transition"><i class="fas fa-play"></i></a>
+                            <a href="#" class="mx-2 p-3 bg-slate-700 rounded-full text-white hover:bg-slate-600 transition"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-2">E-commerce RAG Chatbot</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Developed a RAG-based chatbot to recommend products from documents using Llama 2 on AWS SageMaker, designing the system with S3, Lambda, and ECR.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mt-auto">
+                            <span>GenAI</span>
+                            <span>AWS SageMaker</span>
+                            <span>Llama 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-xl overflow-hidden hover:transform hover:-translate-y-2 transition duration-300 flex flex-col">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center border-b border-slate-700 relative overflow-hidden group">
+                        <i class="fas fa-microchip text-6xl text-slate-600 group-hover:text-primary-500 transition"></i>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <a href="#" class="mx-2 p-3 bg-red-600 rounded-full text-white hover:bg-red-500 transition"><i class="fas fa-play"></i></a>
+                            <a href="#" class="mx-2 p-3 bg-slate-700 rounded-full text-white hover:bg-slate-600 transition"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-2">Wafer Defect Detection</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Generated 8 features for blurriness detection (98% acc with CNN). Trained RetinaNet to detect wafer ROI with FNR < 1%.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mt-auto">
+                            <span>Computer Vision</span>
+                            <span>CNN</span>
+                            <span>ResNet34</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass-card rounded-xl overflow-hidden hover:transform hover:-translate-y-2 transition duration-300 flex flex-col">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center border-b border-slate-700 relative overflow-hidden group">
+                        <i class="fas fa-cube text-6xl text-slate-600 group-hover:text-primary-500 transition"></i>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <a href="#" class="mx-2 p-3 bg-red-600 rounded-full text-white hover:bg-red-500 transition"><i class="fas fa-play"></i></a>
+                            <a href="#" class="mx-2 p-3 bg-slate-700 rounded-full text-white hover:bg-slate-600 transition"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-2">NeRF Implementation</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Implemented Neural Radiance Fields (NeRF) for novel view synthesis and 3D scene reconstruction as part of advanced coursework.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mt-auto">
+                            <span>Deep Learning</span>
+                            <span>3D Vision</span>
+                            <span>PyTorch</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="glass-card rounded-xl overflow-hidden hover:transform hover:-translate-y-2 transition duration-300 flex flex-col">
+                    <div class="h-48 bg-slate-800 flex items-center justify-center border-b border-slate-700 relative overflow-hidden group">
+                        <i class="fas fa-hard-drive text-6xl text-slate-600 group-hover:text-primary-500 transition"></i>
+                         <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <a href="#" class="mx-2 p-3 bg-red-600 rounded-full text-white hover:bg-red-500 transition"><i class="fas fa-play"></i></a>
+                            <a href="#" class="mx-2 p-3 bg-slate-700 rounded-full text-white hover:bg-slate-600 transition"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-bold text-white mb-2">HDD Failure Classification</h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Built and tuned an XGBoost model to predict HDD failures and Remaining Useful Life (RUL), achieving an F1-score > 90%.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mt-auto">
+                            <span>XGBoost</span>
+                            <span>Predictive Analytics</span>
+                            <span>Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
+                <span class="text-primary-500 mr-2">04.</span> Publications & Patents
+                <span class="ml-4 h-px bg-slate-700 flex-grow max-w-xs"></span>
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- Patent -->
+                <div class="glass-card p-6 rounded-xl border-l-4 border-primary-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Patent: Local Positioning, Monitoring, Navigation and Path Planning</h3>
+                            <p class="text-primary-400 text-sm mb-2">Indian Patent Application No. 201821002647 (Granted Jan 2024)</p>
+                            <p class="text-slate-400 text-sm">Co-invented a vision-based navigation system that eliminates physical line tracing by using aerial camera feeds for real-time path planning.</p>
+                        </div>
+                        <i class="fas fa-certificate text-2xl text-yellow-500"></i>
+                    </div>
+                </div>
+
+                <!-- Paper 1 -->
+                <div class="glass-card p-6 rounded-xl hover:bg-slate-800 transition cursor-pointer">
+                    <h3 class="text-lg font-bold text-white">Paper: A Velocity-Forced Navigation System for Sporadically Observable Systems</h3>
+                    <p class="text-primary-400 text-sm mb-2">Draft/In-Preparation (IEEE)</p>
+                    <p class="text-slate-400 text-sm">Proposed a novel Velocity-Forced Navigation System (VFNS) to replace standard SINS for offline trajectory estimation in GPS-denied environments.</p>
+                </div>
+
+                <!-- Paper 2 -->
+                <div class="glass-card p-6 rounded-xl hover:bg-slate-800 transition cursor-pointer">
+                    <h3 class="text-lg font-bold text-white">Paper: An Optimization Framework for Offline Trajectory Estimation</h3>
+                    <p class="text-primary-400 text-sm mb-2">Draft/In-Preparation (Wiley)</p>
+                    <p class="text-slate-400 text-sm">Developed "EKTOpt," combining Extended Kalman Filter dynamics with trajectory optimization for self-calibration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 text-center">
+        <div class="max-w-2xl mx-auto px-4">
+            <p class="text-primary-500 font-mono mb-4">05. What's Next?</p>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
+            <p class="text-slate-400 text-lg mb-10 leading-relaxed">
+                I am currently seeking Summer 2026 Internships in Atlanta, GA or remote. Whether you have a question about my research or just want to say hi, I'll try my best to get back to you!
+            </p>
+            <a href="mailto:career.siddhesh@gmail.com" class="inline-block px-8 py-4 bg-transparent border-2 border-primary-500 text-primary-400 font-semibold rounded hover:bg-primary-500/10 transition">
+                Say Hello
+            </a>
+            
+            <div class="mt-16 flex justify-center space-x-8 text-slate-500">
+                <a href="#" class="hover:text-primary-400 transition"><i class="fab fa-linkedin text-2xl"></i></a>
+                <a href="#" class="hover:text-primary-400 transition"><i class="fab fa-github text-2xl"></i></a>
+                <a href="#" class="hover:text-primary-400 transition"><i class="fab fa-twitter text-2xl"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-slate-600 text-sm font-mono">
+        <p>Designed & Built by Siddhesh Girase</p>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
