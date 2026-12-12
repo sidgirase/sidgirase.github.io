@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinematics Retargeting &amp; Twister IK | Siddhesh Girase</title>
+    <meta name="description" content="CS 7496 Computer Animation: Analytical Jacobians, memoization speedup, task-space IK, and human mocap retargeting with joint bounds.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sidgirase.github.io/projects/animation.html">
+    <meta property="og:title" content="Why Unconstrained IK Bends Knees Backward: Mocap Kinematics Retargeting">
+    <meta property="og:description" content="2x3 side-by-side PyBullet comparison of raw mocap markers vs. default IK vs. anatomically bounded + regularized IK.">
+    <meta property="og:image" content="https://sidgirase.github.io/assets/images/animation/memoization_chart.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Fira Code', 'monospace'] },
+                    colors: {
+                        slate: { 850: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        primary: { 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; }
+        .glass-card { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.09); }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white">
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../index.html#research" class="text-sm font-mono text-primary-400 hover:text-white transition flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+            <a href="../assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-primary-600 text-white hover:bg-primary-500 transition">
+                <i class="fas fa-download mr-1"></i> Resume
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <header class="space-y-4">
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/40">CS 7496 Computer Animation</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Inverse Kinematics &amp; Mocap Retargeting</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+                Why Unconstrained IK Bends Knees Backward: Mocap Kinematics Retargeting
+            </h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                From analytical 1-DOF Jacobians and tree-traversal memoization to retargeting my own 120 Hz motion-capture sequence cleanly onto an articulated character.
+            </p>
+        </header>
+
+        <!-- Full Video -->
+        <section class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+            <video class="w-full bg-black" controls autoplay loop muted playsinline preload="metadata">
+                <source src="../assets/videos/animation/siddhesh_mocap_comparison.mp4" type="video/mp4">
+            </video>
+            <div class="p-4 bg-slate-900/90 border-t border-slate-800 text-xs font-mono text-slate-300 flex justify-between">
+                <span>2&times;3 Side-by-Side (+90&deg; &amp; &minus;90&deg;): Raw Mocap Markers vs. Default IK vs. Fixed IK (Bounds + Regularization)</span>
+                <span class="text-primary-400">1440&times;776 &middot; 30 fps</span>
+            </div>
+        </section>
+
+        <!-- Details & Memoization Chart -->
+        <section class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4 text-slate-300 leading-relaxed">
+                <h2 class="text-2xl font-bold text-white">What I Implemented &amp; Fixed</h2>
+                <ul class="list-disc pl-5 space-y-2.5">
+                    <li><strong>1-DOF Hinge Transforms &amp; Analytical Jacobians:</strong> Implemented <code>local_transform()</code> and <code>local_derivative()</code> for rotation joints and computed exact world-space Jacobians through the kinematic chain.</li>
+                    <li><strong>Tree-Traversal Memoization:</strong> Cached ancestor-chain transforms in <code>memoized_transform_between()</code> keyed by node IDs, cutting <code>transform_between()</code> calls per objective + gradient pass from <strong>993 down to 536</strong>.</li>
+                    <li><strong>Task-Space Interpolation Fix:</strong> Linear joint-space blending causes already-placed limbs to drift off targets mid-motion because forward kinematics is nonlinear. I fixed this by interpolating the new target in Cartesian task space while keeping earlier end-effectors pinned and re-solving SLSQP at every frame.</li>
+                    <li><strong>Mocap Retargeting (<code>Siddhesh.npy</code>):</strong> Downsampled 120 Hz capture to 30 Hz with occlusion carry-forward, then replaced unconstrained 5-marker IK with proportion-matched limb scaling, anatomical joint limits (knees, elbows, hips, ankles), temporal smoothness (<code>q - q_prev</code>), and rest-pose regularization.</li>
+                </ul>
+            </div>
+            <div class="lg:col-span-5 glass-card rounded-xl p-4">
+                <img src="../assets/images/animation/memoization_chart.png" alt="Memoization Call Reduction Chart" class="w-full rounded-lg bg-white p-1">
+                <p class="text-xs font-mono text-slate-400 mt-2"><code>transform_between()</code> calls per evaluation: 993 &rarr; 536 via memoization.</p>
+            </div>
+        </section>
+
+        <footer class="glass-card rounded-xl p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <strong class="text-white">Credits &amp; References:</strong> Built on Georgia Tech <strong>CS 7496 Computer Animation</strong> (taught by <strong>Prof. Sehoon Ha</strong> &amp; course staff, who provided the PyBullet skeleton harness, Project 5 Twister assignment framework, and mocap capture pipeline), using <code>PyBullet</code> (Coumans &amp; Bai) and <code>SciPy SLSQP</code>.
+        </footer>
+    </main>
+</body>
+</html>

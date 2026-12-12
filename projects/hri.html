@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Words: HRI Clarification Study | Siddhesh Girase</title>
+    <meta name="description" content="CS 7633 Fall 2026: Evaluating verbal vs. gestural clarification strategies in uncertainty-aware robots on Hello Robot Stretch.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Fira Code', 'monospace'] },
+                    colors: {
+                        slate: { 850: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        primary: { 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; }
+        .glass-card { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.09); }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white">
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../index.html#research" class="text-sm font-mono text-primary-400 hover:text-white transition flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/sidgirase/beyond-words-hri" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition">
+                    <i class="fab fa-github mr-1"></i> beyond-words-hri
+                </a>
+                <a href="../assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-primary-600 text-white hover:bg-primary-500 transition">
+                    <i class="fas fa-download mr-1"></i> Resume
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <header class="space-y-4">
+            <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">CS 7633 Human-Robot Interaction &middot; Fall 2026</span>
+            <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+                Beyond Words: Evaluating Verbal vs. Gestural Clarification in Robots
+            </h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                A controlled Wizard-of-Oz study on the Hello Robot Stretch 2/3 comparing how robots resolve ambiguous pickup instructions under clutter and time pressure.
+            </p>
+        </header>
+
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm text-amber-300 font-mono">
+            <i class="fas fa-hourglass-half mr-2"></i> Updated repository link, media, and 7-participant study results will be posted here shortly.
+        </div>
+
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+            <h2 class="text-2xl font-bold text-white">Experimental Design (4 Counterbalanced Conditions &times; 24 Trials)</h2>
+            <p>
+                When a person asks a robot to pick up an ambiguous object (e.g., <em>"pick up a cup"</em> among two cups, or <em>"pick up a fruit"</em> among four fruits), asking verbose verbal questions slows down interaction, while blindly guessing risks picking the wrong item. We built a local-network experiment interface pairing participant target selection with an operator console controlling the physical Stretch robot across 2, 3, and 4 matching tabletop objects:
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">A &mdash; Guess + Act + Verify</h3>
+                    <p class="text-slate-400">Robot immediately lifts a candidate, then asks Yes/No afterward.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">B &mdash; Text Only</h3>
+                    <p class="text-slate-400">Robot asks a named question on screen before moving.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">C &mdash; Gesture Only</h3>
+                    <p class="text-slate-400">Robot reaches partway toward the guessed object and pauses for Yes/No.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">D &mdash; Text + Gesture</h3>
+                    <p class="text-slate-400">Robot begins reaching immediately, then shows named text after a 3 s delay.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="glass-card rounded-xl p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <strong class="text-white">Credits &amp; References:</strong> Built with CS 7633 teammates <strong>Om Shivam Verma</strong> &amp; <strong>Rena Nakashima</strong> on the Hello Robot Stretch platform; motivated by selective clarification &amp; legible motion literature (Whitney et al.; Do&#287;an et al.; Dragan et al.; Ren et al. 2023).
+        </footer>
+    </main>
+</body>
+</html>

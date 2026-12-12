@@ -173,15 +173,6 @@
                     </a>
                 </div>
 
-                <!-- Quick Jump Pills -->
-                <div class="mt-8 flex flex-wrap gap-2 justify-center lg:justify-start items-center text-xs font-mono">
-                    <a href="#capstone" class="px-2.5 py-1 rounded-full bg-slate-800/90 text-primary-300 border border-slate-700 hover:border-primary-400 transition">#capstone-world-models</a>
-                    <a href="#ripl" class="px-2.5 py-1 rounded-full bg-slate-800/90 text-primary-300 border border-slate-700 hover:border-primary-400 transition">#ripl-residual-rl</a>
-                    <a href="#animation" class="px-2.5 py-1 rounded-full bg-slate-800/90 text-primary-300 border border-slate-700 hover:border-primary-400 transition">#kinematics-retargeting</a>
-                    <a href="#hri" class="px-2.5 py-1 rounded-full bg-slate-800/90 text-primary-300 border border-slate-700 hover:border-primary-400 transition">#hri-clarification</a>
-                    <a href="#pips" class="px-2.5 py-1 rounded-full bg-slate-800/90 text-primary-300 border border-slate-700 hover:border-primary-400 transition">#choa-pips</a>
-                </div>
-
                 <!-- Social Links -->
                 <div class="mt-8 flex gap-6 justify-center lg:justify-start text-2xl text-slate-400">
                     <a href="https://www.linkedin.com/in/siddhesh-girase-85a484152/" target="_blank" class="hover:text-primary-400 transition transform hover:-translate-y-0.5" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -299,330 +290,167 @@
 
     <!-- Research & Projects Section -->
     <section id="research" class="py-24">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold text-white mb-12 flex items-center">
                 <span class="text-primary-500 mr-2 font-mono text-2xl">02.</span> Research &amp; Projects
                 <span class="ml-4 h-px bg-slate-700 flex-grow max-w-xs"></span>
             </h2>
 
-            <div class="space-y-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                <!-- 1. CAPSTONE PROJECT -->
-                <article id="capstone" class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-primary-500 scroll-mt-24">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">MS Robotics Capstone</span>
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-slate-800 text-slate-300 border border-slate-700">GT LIDAR Lab &middot; Emory Clinical FlowConductor</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-white">
-                                Teaching Bimanual Dexterous Robots When They're About to Drop the Pipette
-                            </h3>
-                            <p class="text-sm text-slate-400 mt-1">
-                                Multi-View 2D-to-3D Particle World Models (DPI-Net) &amp; 1 Hz Agentic VLM Critics on the 54-DoF VegaU + Dual 20-DoF Wuji Hands
-                            </p>
+                <!-- 1. Capstone -->
+                <article id="capstone" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
+                    <video class="w-full aspect-video bg-black border-b border-slate-800" controls autoplay loop muted playsinline preload="metadata">
+                        <source src="assets/videos/capstone/run3_e2e.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            <a href="projects/capstone.html" class="hover:text-primary-400 transition">Bimanual Dexterous World Models &amp; 1 Hz VLM Critics</a>
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Depth-free 4-camera RGB perception, cross-embodiment <code>DPI-Net</code> physics lookahead, and checkpoint rollback for 54-DoF clinical manipulation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
+                            <span>#Capstone</span><span>#WorldModels</span><span>#VLMCritics</span><span>#Dexterous</span>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/sidgirase/dex-vla-critic-wam" target="_blank" class="px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition flex items-center gap-1.5">
-                                <i class="fab fa-github"></i> dex-vla-critic-wam
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <a href="https://github.com/sidgirase/dex-vla-critic-wam" target="_blank" class="text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                                <i class="fab fa-github"></i> GitHub
                             </a>
-                            <a href="https://github.com/sidgirase/particle-world-model" target="_blank" class="px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-primary-400 transition flex items-center gap-1.5">
-                                <i class="fab fa-github"></i> particle-world-model
+                            <a href="projects/capstone.html" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                Read More &rarr;
                             </a>
-                            <button onclick="copyAnchor('#capstone', this)" class="px-3 py-2 text-xs font-mono rounded-lg bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20 transition" title="Copy direct link">
-                                <i class="fas fa-link mr-1"></i> #capstone
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid lg:grid-cols-12 gap-8">
-                        <!-- Narrative & Results -->
-                        <div class="lg:col-span-6 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-                            <p>
-                                Getting to work on a bimanual 54-DoF clinical manipulation setup (two 7-DoF VegaU arms and two 20-DoF Wuji hands handling micropipettes and clear centrifuge tubes) immediately showed me how unforgiving physical manipulation is. Active IR depth sensors hate transparent polypropylene tubes, and when I audited <strong>191 logged Isaac Lab trajectories</strong>, <strong>31.9% (61/191)</strong> quietly slipped the pipette during an in-hand reorientation (<code>P7_DROP_CATCH</code>), <strong>70 episodes</strong> failed late at handover or stand return, and <strong>10 runs (5.2%)</strong> crashed the QP/IK solver. In one traced drop, the robot kept executing empty air for <strong>586 wall-clock seconds (~64% of the episode)</strong> because nothing noticed the grasp was gone.
-                            </p>
-                            <p>
-                                Rather than replacing a fast VLA or MPC controller, I built a supervisory safety wrapper around it using only <strong>4 commodity RGB cameras + joint encoders</strong>:
-                            </p>
-                            <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
-                                <li><strong>Depth-Free 2D&rarr;3D Perception:</strong> Replaced brittle HSV thresholding with <code>FastDINOAutoSegmenter</code> (GroundingDINO-tiny keyframes + optical flow + MAD caching), running at <strong>42.3 Hz (23.64 ms)</strong> across 92,309 checks on PACE L40S and cutting reprojection error from <code>129.8 px</code> to <code>65.24 px</code>. On real 8-camera <code>DexYCB</code> human grasps (487 frames), 4-view RGB-only DLT triangulation recovered 3D hand joints to <strong>2.17 mm MPJPE</strong>.</li>
-                                <li><strong>Cross-Embodiment Contact World Model (DPI-Net):</strong> Mapped hands (60 particles) and tools (100 particles) into a shared 3D point cloud. On our strict episode-disjoint Run #3 split (4,177 test ticks, 0.5 s lookahead), <code>DPI-Net</code> cut Chamfer Distance by <strong>66.4%</strong> over <code>PointTransformer</code> (<code>4.02 vs. 11.96 &times; 10<sup>-3</sup></code>) and predicted physical wrist-to-tool separation (&gt;120 mm) at <strong>98.20% accuracy (98.76% F1)</strong>. Over longer 2.0 s horizons (Run #1), 1:1 co-training with human <code>DexYCB</code> grasps cut drift by <strong>44.4%</strong> vs. robot-only training.</li>
-                                <li><strong>Two-Tier &ge;1 Hz Critic + SAGE Grounding:</strong> Benchmarked <code>InternVL3-2B-hf</code> (2.09B, BF16) at <strong>3.09&ndash;3.25 Hz</strong> (down to <code>307.7 ms</code> in <code>4.28 GB</code> VRAM via single-keyframe delta prompting) alongside a distilled <code>397K</code> student critic running at <strong>277.9 Hz (3.60 ms)</strong> cached. On zero-leakage episode-disjoint splits, the student reaches <strong>86.57% 10-phase accuracy</strong> (<code>98.72% &plusmn;1</code> boundary recall) and <strong>78.75% fault accuracy</strong> with a <strong>1.00</strong> SAGE visual-grounding ratio.</li>
-                            </ul>
-
-                            <!-- Honest Limitations & Next Steps -->
-                            <div class="p-4 rounded-xl bg-slate-950/70 border border-amber-500/30 space-y-2 text-sm">
-                                <p class="font-semibold text-amber-400 flex items-center gap-2">
-                                    <i class="fas fa-microscope"></i> What I Caught &amp; What's Next (Run #4)
-                                </p>
-                                <p class="text-slate-300">
-                                    An earlier Run #2 benchmark gave an unrealistic 100% fault F1 because progress scalars leaked into proprioception and train/test frames weren't episode-disjoint. Fixing that in Run #3 also revealed something super cool: watching wrist-to-pipette separation <em>alone</em> flags nominal <code>P10&ndash;P11</code> stand releases alongside real late drops (<code>54.55%</code> fixed-threshold episode accuracy), which directly explains why tool-to-stand checks and PDDL skill-card preconditions belong together! Also, Act 3 of the rollback demo video below is an offline trace splice to <code>CKPT_P10_RELEASE</code> rather than live closed-loop PhysX stepping yet.
-                                </p>
-                                <p class="text-slate-300">
-                                    <strong>Next Steps:</strong> Launching our 20-parallel PACE-ICE <strong>Run #4</strong> sweep &mdash; benchmarking <code>YOLO11-seg</code>, <code>Cutie</code>, <code>SAM 2 Tiny</code>, and 4-view <code>DINOv2</code> + epipolar filtering on <code>DexYCB</code>, integrating <code>FoundationPose</code> 6D CAD tracking, coupling tool-to-stand PDDL phase gates, and closing the loop inside live <code>Isaac Lab 3.0</code> before physical dual-Wuji transfer.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Interactive Video Switcher -->
-                        <div class="lg:col-span-6 flex flex-col">
-                            <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
-                                <div class="flex flex-wrap gap-1.5 p-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono">
-                                    <button onclick="switchCapstoneVideo('assets/videos/capstone/run3_e2e.mp4', '', 'Run #3 Zero-Leakage E2E: FastDINO 2D→3D + DPI-Net + 1 Hz Critic', this)" class="cap-tab tab-btn active px-2.5 py-1.5 rounded border border-slate-700 transition">1. Run #3 E2E</button>
-                                    <button onclick="switchCapstoneVideo('assets/videos/capstone/run2_rollback_demo.mp4', 'assets/videos/capstone/run2_rollback_demo_poster.png', 'Failure Interception & FlowConductor Checkpoint Rollback (ep_000003 → CKPT_P10)', this)" class="cap-tab tab-btn px-2.5 py-1.5 rounded border border-slate-700 text-slate-300 transition">2. Rollback Demo</button>
-                                    <button onclick="switchCapstoneVideo('assets/videos/capstone/run2_mesh_particles.mp4', 'assets/videos/capstone/run2_mesh_particles_poster.png', '4-View RGB → 3D Surface Mesh & 160-Particle Contact Graph', this)" class="cap-tab tab-btn px-2.5 py-1.5 rounded border border-slate-700 text-slate-300 transition">3. 3D Mesh &amp; Graph</button>
-                                    <button onclick="switchCapstoneVideo('assets/videos/capstone/run2_dexycb_3d.mp4', 'assets/videos/capstone/run2_dexycb_3d_poster.png', 'DexYCB 4-Cam RGB-Only (2.17 mm Hand MPJPE) & Visual Hull', this)" class="cap-tab tab-btn px-2.5 py-1.5 rounded border border-slate-700 text-slate-300 transition">4. DexYCB 3D</button>
-                                </div>
-                                <video id="capstone-video" class="w-full aspect-video bg-black" controls playsinline preload="metadata">
-                                    <source src="assets/videos/capstone/run3_e2e.mp4" type="video/mp4">
-                                </video>
-                                <div class="px-4 py-2.5 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between gap-2">
-                                    <p id="capstone-caption" class="text-xs font-mono text-primary-300">
-                                        Run #3 Zero-Leakage E2E: FastDINO 2D&rarr;3D + DPI-Net + 1 Hz Critic
-                                    </p>
-                                    <a href="https://github.com/sidgirase/dex-vla-critic-wam/tree/main/demo_videos" target="_blank" class="text-xs font-mono text-slate-400 hover:text-primary-400 whitespace-nowrap">
-                                        All 14+ videos &rarr;
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Credits & References -->
-                            <div class="mt-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 leading-relaxed">
-                                <span class="text-slate-200 font-semibold">Credits &amp; Foundations:</span> Advised by <strong>Prof. Ye Zhao</strong>, <strong>Jiming Ren</strong>, and collaborator <strong>Peiyu</strong> (GT LIDAR Lab &amp; Emory clinical workflow). Built atop LIDAR Lab's VegaU/Wuji datasets (<code>HenryZ07/RFT-reference-trajectory</code>, <code>birbirll/vega-pipette-fail</code>), <em>DexYCB</em> (Chao et al., CVPR 2021), <em>DPI-Net</em> (Y. Li et al., ICLR 2019), <em>DexWM</em> (arXiv:2511.01177), <em>SAGE</em> (T. Shukla &amp; Z. Kira, arXiv:2603.27898), <em>SeeTraceAct</em> (arXiv:2606.02745), <em>Play2Perfect</em> (Lum et al., arXiv:2606.26428), <code>InternVL3-2B</code>, and <code>GroundingDINO</code>.
-                            </div>
                         </div>
                     </div>
                 </article>
 
-                <!-- 2. RIPL SUMMER 2026 -->
-                <article id="ripl" class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-amber-500 scroll-mt-24">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40">Summer 2026 &middot; RIPL Lab</span>
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-slate-800 text-slate-300 border border-slate-700">ManiSkill PushT-v1 &middot; Diffusion + PPO</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-white">
-                                When LLM Rewards Don't Magically Fix Everything: Debugging Residual RL on PushT-v1
-                            </h3>
+                <!-- 2. RIPL Summer 2026 -->
+                <article id="ripl" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
+                    <video class="w-full aspect-video bg-black border-b border-slate-800 object-cover" controls autoplay loop muted playsinline preload="metadata">
+                        <source src="assets/videos/ripl/residual_rl_25.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            <a href="projects/ripl.html" class="hover:text-primary-400 transition">Residual RL &amp; LLM Rewards on PushT-v1</a>
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Failure-mode sweep across 1,250 diffusion rollouts, Gemini 2.5 Pro dense reward synthesis, and debugging PPO residual finetuning in ManiSkill.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
+                            <span>#RIPL</span><span>#ManiSkill</span><span>#DiffusionPolicy</span><span>#PPO</span>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/sidgirase/ripl-summer26" target="_blank" class="px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition flex items-center gap-1.5">
-                                <i class="fab fa-github"></i> ripl-summer26
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <a href="https://github.com/sidgirase/ripl-summer26" target="_blank" class="text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                                <i class="fab fa-github"></i> GitHub
                             </a>
-                            <button onclick="copyAnchor('#ripl', this)" class="px-3 py-2 text-xs font-mono rounded-lg bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20 transition">
-                                <i class="fas fa-link mr-1"></i> #ripl
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="grid lg:grid-cols-12 gap-8">
-                        <div class="lg:col-span-6 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-                            <p>
-                                For my Summer 2026 RIPL project, I wanted to test an exciting idea: can you take a struggling visual imitation policy, ask a multimodal LLM (<strong>Gemini 2.5 Pro</strong>) to watch its failure videos and write a dense reward function, and then rescue it with a <strong>PPO residual policy ("Policy Decorator")</strong>?
-                            </p>
-                            <p>
-                                I trained a <strong>6.07M-parameter RGB-D Visual Diffusion Policy</strong> on 888 ManiSkill <code>PushT-v1</code> demonstrations (50k iterations; training loss converged to <code>0.0275</code>), and then ran a systematic 5-seed evaluation across <strong>1,250 rollouts</strong>. The frozen baseline only managed a <strong>0.64% average success rate</strong>, splitting cleanly into two failure patterns:
-                            </p>
-                            <ul class="space-y-1.5 text-sm list-disc pl-5">
-                                <li><strong>Mode 1 &mdash; Inverted T-Block (&gt;90&deg; initial offset):</strong> 598 rollouts, 1 success (<strong>0.17%</strong>).</li>
-                                <li><strong>Mode 2 &mdash; Upright Execution / Over-Correction (&le;90&deg;):</strong> 652 rollouts, 3 successes (<strong>0.46%</strong>).</li>
-                            </ul>
-                            <p>
-                                Next, I built custom batched Gymnasium proxy wrappers (<code>BatchedFailureBiasedPushTWrapper</code> with 70% hard-reset sampling and <code>BatchedPolicyDecoratorWrapper</code> with a 4-channel RGB-D NatureCNN) and trained residual PPO for 215k+ steps. <strong>And here is the honest result:</strong> it hit <strong>0% evaluation success</strong>! Digging into the logs uncovered why &mdash; subtle reward hacking (the end-effector chasing dense distance terms without aligning the T-block), reverse-angle wrap bugs in yaw calculation, and trying to put a small residual patch on top of a base policy whose <code>0.64%</code> starting support was already too weak. Even though the final curve didn't beat the baseline, building the GPU wrappers and catching those failure mechanics taught me way more than an easy win would have.
-                            </p>
-                        </div>
-
-                        <div class="lg:col-span-6 space-y-4">
-                            <div class="grid sm:grid-cols-3 gap-3">
-                                <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
-                                    <video class="w-full aspect-square object-cover bg-black" controls playsinline preload="metadata" muted>
-                                        <source src="assets/videos/ripl/failure_mode_1.mp4" type="video/mp4">
-                                    </video>
-                                    <p class="p-2 text-xs font-mono text-slate-300">Mode 1: Inverted (&gt;90&deg;) Failure (0.17%)</p>
-                                </div>
-                                <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
-                                    <video class="w-full aspect-square object-cover bg-black" controls playsinline preload="metadata" muted>
-                                        <source src="assets/videos/ripl/failure_mode_2.mp4" type="video/mp4">
-                                    </video>
-                                    <p class="p-2 text-xs font-mono text-slate-300">Mode 2: Upright Execution Drift (0.46%)</p>
-                                </div>
-                                <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
-                                    <video class="w-full aspect-square object-cover bg-black" controls playsinline preload="metadata" muted>
-                                        <source src="assets/videos/ripl/residual_rl_25.mp4" type="video/mp4">
-                                    </video>
-                                    <p class="p-2 text-xs font-mono text-primary-300">Residual PPO Policy Rollout (Epoch 25)</p>
-                                </div>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 leading-relaxed">
-                                <span class="text-slate-200 font-semibold">Credits &amp; Foundations:</span> Built for Georgia Tech <strong>RIPL Lab</strong> using the open-source <em>ManiSkill 3</em> simulator &amp; <code>PushT-v1</code> demonstration dataset (Tao, Gu, Mu, Su et al., UC San Diego Hao Su Lab), <em>Diffusion Policy</em> (Chi et al.), <em>Policy Decorator</em> (Yuan et al.), <em>PPO</em> (Schulman et al.), and Gemini 2.5 Pro.
-                            </div>
+                            <a href="projects/ripl.html" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                Read More &rarr;
+                            </a>
                         </div>
                     </div>
                 </article>
 
-                <!-- 3. COMPUTER ANIMATION KINEMATICS RETARGETING -->
-                <article id="animation" class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-blue-500 scroll-mt-24">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/40">CS 7496 Computer Animation</span>
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-slate-800 text-slate-300 border border-slate-700">Inverse Kinematics &amp; Mocap Retargeting</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-white">
-                                Why Unconstrained IK Bends Knees Backward &mdash; Mocap Kinematics Retargeting
-                            </h3>
+                <!-- 3. Computer Animation Kinematics Retargeting -->
+                <article id="animation" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
+                    <video class="w-full aspect-video bg-black border-b border-slate-800" controls autoplay loop muted playsinline preload="metadata">
+                        <source src="assets/videos/animation/siddhesh_mocap_comparison.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            <a href="projects/animation.html" class="hover:text-primary-400 transition">Mocap Kinematics Retargeting &amp; Twister IK</a>
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Comparing raw mocap markers, unconstrained IK, and anatomically bounded + regularized IK on my 120 Hz capture sequence in PyBullet.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
+                            <span>#InverseKinematics</span><span>#Mocap</span><span>#PyBullet</span>
                         </div>
-                        <button onclick="copyAnchor('#animation', this)" class="px-3 py-2 text-xs font-mono rounded-lg bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20 transition">
-                            <i class="fas fa-link mr-1"></i> #animation
-                        </button>
-                    </div>
-
-                    <div class="grid lg:grid-cols-12 gap-8 items-start">
-                        <div class="lg:col-span-5 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-                            <p>
-                                One of the neatest moments of Fall 2026 was recording my own motion-capture clip (<code>Siddhesh.npy</code> at 120 Hz, downsampled to 30 Hz with occlusion filling) in Georgia Tech's CS 7496 Computer Animation lab and watching an inverse kinematics solver try to retarget it onto a virtual articulated character.
-                            </p>
-                            <p>
-                                I implemented the 1-DOF <code>Hinge</code> transforms and analytical Jacobians, added tree-traversal memoization (cutting <code>transform_between()</code> calls from <strong>993 down to 536</strong> per objective + gradient pass), and fixed mid-interpolation target drift by re-solving SLSQP in task space while pinning prior end-effectors.
-                            </p>
-                            <p>
-                                Look at the middle column of the video: with plain unconstrained 5-marker IK, the solver happily hits the marker positions by snapping elbows and knees backward! In the right column, I added <strong>proportion-matched limb scaling, anatomical joint bounds</strong> (knees, elbows, hips, ankles), plus <strong>temporal smoothness</strong> (<code>q - q_prev</code>) and <strong>rest-pose regularization</strong> &mdash; immediately turning chaotic contortions into natural human-like movement.
-                            </p>
-                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 leading-relaxed">
-                                <span class="text-slate-200 font-semibold">Credits &amp; Foundations:</span> Built on Georgia Tech <strong>CS 7496 Computer Animation</strong> (taught by <strong>Prof. Sehoon Ha</strong> &amp; course staff, who provided the PyBullet skeleton harness, Project 5 Twister framework, and mocap capture pipeline), rendered with <code>PyBullet</code> and <code>SciPy SLSQP</code>.
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-7">
-                            <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shadow-2xl">
-                                <video class="w-full bg-black" controls playsinline autoplay loop muted preload="metadata">
-                                    <source src="assets/videos/animation/siddhesh_mocap_comparison.mp4" type="video/mp4">
-                                </video>
-                                <div class="px-4 py-3 bg-slate-900/90 border-t border-slate-800 text-xs font-mono text-slate-300 flex flex-wrap justify-between gap-2">
-                                    <span>2&times;3 Side-by-Side (+90&deg; &amp; &minus;90&deg;): Raw Mocap vs. Default IK vs. Fixed IK (Bounds + Regularization)</span>
-                                    <span class="text-primary-400">1440&times;776 &middot; 30 fps</span>
-                                </div>
-                            </div>
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-500">CS 7496</span>
+                            <a href="projects/animation.html" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                Read More &rarr;
+                            </a>
                         </div>
                     </div>
                 </article>
 
-                <!-- 4. HRI STUDY + 5. PIPS CHOA (Side-by-Side Two Column Cards) -->
-                <div class="grid lg:grid-cols-2 gap-8">
-                    <!-- HRI -->
-                    <article id="hri" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-primary-400 flex flex-col justify-between scroll-mt-24">
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-4">
-                                <div>
-                                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">CS 7633 Human-Robot Interaction</span>
-                                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">
-                                        Beyond Words: Verbal vs. Gestural Clarification in Robots
-                                    </h3>
-                                </div>
-                                <button onclick="copyAnchor('#hri', this)" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20 transition shrink-0">
-                                    #hri
-                                </button>
-                            </div>
-
-                            <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
-                                <p>
-                                    When you tell a robot <em>"grab the cup"</em> on a cluttered table with two cups, should it ask out loud, guess and risk picking the wrong one, or simply lean partway toward its guess and pause? With my teammates, I built a gamified Wizard-of-Oz experiment interface for the <strong>Hello Robot Stretch 2/3</strong> comparing four clarification styles across 24 trials (2, 3, and 4 ambiguous objects):
-                                </p>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-300">
-                                    <li><strong>A &mdash; Guess &amp; Act:</strong> Pick immediately, then ask after lifting.</li>
-                                    <li><strong>B &mdash; Text Only:</strong> Ask by name on screen before moving.</li>
-                                    <li><strong>C &mdash; Gesture Only:</strong> Reach partway toward the candidate and pause for Yes/No.</li>
-                                    <li><strong>D &mdash; Text + Gesture:</strong> Begin reaching immediately, then display named text after a 3-second delay.</li>
-                                </ul>
-                                <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 font-mono">
-                                    <i class="fas fa-hourglass-half mr-1.5"></i> Study write-up in progress &mdash; updated repository link and 7-participant statistical findings coming soon!
-                                </div>
-                            </div>
+                <!-- 4. HRI Study -->
+                <article id="hri" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
+                    <div class="aspect-video bg-slate-900 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                        <i class="fas fa-hands-helping text-4xl text-primary-400 mb-3"></i>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40">7-Participant Results Coming Soon</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            <a href="projects/hri.html" class="hover:text-primary-400 transition">Beyond Words: HRI Clarification Study</a>
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Wizard-of-Oz study on Hello Robot Stretch 2/3 comparing guess-and-act, text, gesture, and hybrid clarification under ambiguous commands.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
+                            <span>#HRI</span><span>#HelloRobotStretch</span><span>#UserStudy</span>
                         </div>
-
-                        <div class="mt-5 pt-4 border-t border-slate-800 space-y-3">
-                            <div class="flex flex-wrap gap-2">
-                                <a href="https://github.com/sidgirase/beyond-words-hri" target="_blank" class="px-3.5 py-2 text-xs font-mono rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition inline-flex items-center gap-1.5">
-                                    <i class="fab fa-github"></i> beyond-words-hri (initial repo)
-                                </a>
-                            </div>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                <span class="text-slate-200 font-semibold">Credits:</span> Built with CS 7633 teammates <strong>Om Shivam Verma</strong> &amp; <strong>Rena Nakashima</strong> on the Hello Robot Stretch platform; motivated by selective clarification &amp; legible motion literature (Whitney et al.; Do&#287;an et al.; Dragan et al.; Ren et al. 2023).
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- PIPS (STRICTLY SURFACE-LEVEL + PUBLIC BLOG LINK) -->
-                    <article id="pips" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-emerald-500 flex flex-col justify-between scroll-mt-24">
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-4">
-                                <div>
-                                    <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">TISRL &amp; Children's Healthcare of Atlanta (CHOA)</span>
-                                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">
-                                        PIPS: Clinical Soft Robotics at TISRL &amp; CHOA
-                                    </h3>
-                                </div>
-                                <button onclick="copyAnchor('#pips', this)" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20 transition shrink-0">
-                                    #pips
-                                </button>
-                            </div>
-
-                            <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
-                                <p>
-                                    Alongside my capstone work with Emory clinical workflows, I also had the chance to intern with Georgia Tech's <strong>Textile Information Systems Research Laboratory (TISRL)</strong> in partnership with <strong>Children's Healthcare of Atlanta (CHOA)</strong> on the <strong>Pressure Injury Prevention System (PIPS)</strong> &mdash; a clinical soft robotic intelligent system designed to support pediatric patient care.
-                                </p>
-                                <p>
-                                    Working across the stack taught me what it really takes to ship robotics into an unpredictable hospital setting: I contributed to embedded firmware &amp; edge-compute inference integration, real-time sensor AI perception pipelines, an Android interface backed by Google Cloud services, and on-site redeployment with CHOA clinical staff to verify usability and safety.
-                                </p>
-                                <p class="text-xs text-slate-400 italic">
-                                    (Because this is an active medical collaboration, technical details remain confidential; you can read all about the project's public story in Georgia Tech's feature below.)
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="mt-5 pt-4 border-t border-slate-800 space-y-3">
-                            <a href="https://news.research.gatech.edu/feature/pressure-injuries" target="_blank" class="px-4 py-2.5 text-xs font-mono rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/30 transition inline-flex items-center gap-2">
-                                <i class="fas fa-newspaper"></i> Read Georgia Tech Research Feature &rarr;
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <a href="https://github.com/sidgirase/beyond-words-hri" target="_blank" class="text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                                <i class="fab fa-github"></i> GitHub
                             </a>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                <span class="text-slate-200 font-semibold">Credits:</span> Supervised by <strong>Prof. Sundaresan Jayaraman</strong> and <strong>Dr. Sungmee Park</strong> at Georgia Tech <strong>TISRL</strong>, in clinical partnership with <strong>Children's Healthcare of Atlanta (CHOA)</strong>.
-                            </p>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- 5. CS 8803-VLM FINAL PROJECT -->
-                <article id="vlm" class="glass-card rounded-2xl p-6 sm:p-7 border-t-4 border-purple-500 scroll-mt-24">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40">CS 8803-VLM Fall 2026</span>
-                                <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-slate-800 text-slate-300 border border-slate-700">36 PACE-ICE Runs &middot; 10.3 GB LoRA Adapters on HF</span>
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-bold text-white">
-                                Where Should the Gradient Go? Matched-Budget LoRA Placement in Small VLMs
-                            </h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/sidgirase/wstgg" target="_blank" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition inline-flex items-center gap-1.5">
-                                <i class="fab fa-github"></i> wstgg
+                            <a href="projects/hri.html" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                Read More &rarr;
                             </a>
-                            <a href="https://huggingface.co/sidgirase/vlm-laneb-adapters" target="_blank" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-800 text-amber-300 border border-slate-700 hover:border-primary-400 transition inline-flex items-center gap-1.5">
-                                🤗 vlm-laneb-adapters
-                            </a>
-                            <button onclick="copyAnchor('#vlm', this)" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20 transition">
-                                #vlm
-                            </button>
                         </div>
                     </div>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-3">
-                        When adapting a ~2B parameter VLM under a fixed parameter budget, should your LoRA adapters go on the <strong>vision encoder + connector</strong> or on the <strong>language decoder</strong>? In our 4-person course project, I owned <strong>Lane B</strong> &mdash; building the parallel 36-job PACE-ICE SLURM training framework across <strong>InternVL3-2B</strong> (18.46M vs. 18.49M params) and <strong>SmolVLM2-2.2B</strong> (18.09M vs. 18.34M params) over <strong>InfographicVQA</strong>, <strong>TabMWP</strong>, and <strong>AI2D</strong> (3 seeds each). Across 4 of the 6 pairs, language-side LoRA outperformed vision-side by more than 3 points with paired 95% CIs excluding zero (up to <strong>+11.3 pts</strong> on InternVL3 AI2D and <strong>+8.8 pts</strong> on InfographicVQA) &mdash; though we were careful not to overclaim our Stage A diagnostic ratio since all six tasks landed in the same prediction bucket (<code>p = 0.14&ndash;0.18</code>).
-                    </p>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        <span class="text-slate-200 font-semibold">Credits:</span> Joint CS 8803-VLM research with <strong>Frank Yang</strong> (Lane C evaluation &amp; audits), <strong>Yasmine Grane Belghmaidi</strong>, and <strong>Shreya Dimri</strong>; evaluated on the public <em>InfographicVQA</em>, <em>TabMWP</em>, and AllenAI <em>AI2D</em> benchmarks.
-                    </p>
+                </article>
+
+                <!-- 5. PIPS (CHOA + TISRL) -->
+                <article id="pips" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
+                    <div class="aspect-video bg-slate-900 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                        <i class="fas fa-hospital-user text-4xl text-emerald-400 mb-3"></i>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">TISRL &amp; CHOA Clinical Partnership</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            <a href="https://news.research.gatech.edu/feature/pressure-injuries" target="_blank" class="hover:text-primary-400 transition">PIPS: Clinical Soft Robotics at CHOA</a>
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Summer 2026 internship bridging edge inference, sensor AI perception, Android/Cloud systems, and hospital redeployment at Children's Healthcare of Atlanta.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
+                            <span>#SoftRobotics</span><span>#CHOA</span><span>#TISRL</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <span class="text-slate-500">GT Research Feature</span>
+                            <a href="https://news.research.gatech.edu/feature/pressure-injuries" target="_blank" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                Read Feature &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. CS 8803-VLM -->
+                <article id="vlm" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
+                    <div class="aspect-video bg-slate-900 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+                        <i class="fas fa-layer-group text-4xl text-purple-400 mb-3"></i>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40">36 PACE Runs &middot; 10.3 GB on HF Hub</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            <a href="projects/vlm.html" class="hover:text-primary-400 transition">Where Should the Gradient Go? (VLM LoRA)</a>
+                        </h3>
+                        <p class="text-slate-400 text-sm mb-4 flex-grow">
+                            Matched-budget vision vs. language LoRA placement across 36 PACE-ICE runs on InternVL3-2B and SmolVLM2-2.2B.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
+                            <span>#VLM</span><span>#LoRA</span><span>#PACE</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                            <a href="https://github.com/sidgirase/wstgg" target="_blank" class="text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="projects/vlm.html" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                Read More &rarr;
+                            </a>
+                        </div>
+                    </div>
                 </article>
 
             </div>
@@ -1015,38 +843,6 @@
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', () => menu.classList.add('hidden'));
         });
-
-        // Capstone Video Switcher
-        function switchCapstoneVideo(src, poster, caption, el) {
-            const video = document.getElementById('capstone-video');
-            const cap = document.getElementById('capstone-caption');
-            video.pause();
-            if (poster) {
-                video.setAttribute('poster', poster);
-            } else {
-                video.removeAttribute('poster');
-            }
-            video.querySelector('source').setAttribute('src', src);
-            video.load();
-            cap.textContent = caption;
-            document.querySelectorAll('.cap-tab').forEach(b => {
-                b.classList.remove('active');
-                b.classList.add('text-slate-300');
-            });
-            el.classList.add('active');
-            el.classList.remove('text-slate-300');
-        }
-
-        // Copy direct anchor URL for LinkedIn sharing
-        function copyAnchor(hash, el) {
-            const url = window.location.origin + window.location.pathname + hash;
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(url);
-            }
-            const orig = el.innerHTML;
-            el.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
-            setTimeout(() => { el.innerHTML = orig; }, 1600);
-        }
     </script>
 </body>
 </html>

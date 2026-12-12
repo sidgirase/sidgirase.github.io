@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bimanual Dexterous World Models &amp; 1 Hz VLM Critics | Siddhesh Girase</title>
+    <meta name="description" content="MS Robotics Capstone at Georgia Tech LIDAR Lab: 4-camera RGB-only 3D perception, DPI-Net particle world models, and 1 Hz VLM critics on VegaU + Dual Wuji Hands.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sidgirase.github.io/projects/capstone.html">
+    <meta property="og:title" content="Teaching Bimanual Dexterous Robots When They're About to Drop the Pipette">
+    <meta property="og:description" content="4-camera RGB-only 3D reconstruction, cross-embodiment DPI-Net particle world models, and 1 Hz VLM critics for clinical automation.">
+    <meta property="og:image" content="https://sidgirase.github.io/assets/images/capstone/fig_s2_ros2_arch.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Fira Code', 'monospace'] },
+                    colors: {
+                        slate: { 850: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        primary: { 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; }
+        .glass-card { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.09); }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white">
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../index.html#research" class="text-sm font-mono text-primary-400 hover:text-white transition flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/sidgirase/dex-vla-critic-wam" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition">
+                    <i class="fab fa-github mr-1"></i> dex-vla-critic-wam
+                </a>
+                <a href="../assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-primary-600 text-white hover:bg-primary-500 transition">
+                    <i class="fas fa-download mr-1"></i> Resume
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <!-- Header -->
+        <header class="space-y-4">
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">MS Robotics Capstone</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Georgia Tech LIDAR Lab</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Emory FlowConductor</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+                Teaching Bimanual Dexterous Robots When They're About to Drop the Pipette
+            </h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                Multi-View 2D-to-3D Particle World Models (<code>DPI-Net</code>) &amp; 1 Hz Agentic VLM Critics on the 54-DoF VegaU Arm + Dual 20-DoF Wuji Dexterous Hands.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="https://github.com/sidgirase/dex-vla-critic-wam" target="_blank" class="px-4 py-2 text-xs font-mono rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition inline-flex items-center gap-2">
+                    <i class="fab fa-github"></i> Main Repo: dex-vla-critic-wam
+                </a>
+                <a href="https://github.com/sidgirase/particle-world-model" target="_blank" class="px-4 py-2 text-xs font-mono rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-primary-400 transition inline-flex items-center gap-2">
+                    <i class="fab fa-github"></i> Prototype: particle-world-model
+                </a>
+            </div>
+        </header>
+
+        <!-- Primary E2E Video -->
+        <section class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+            <video class="w-full aspect-video bg-black" controls autoplay loop muted playsinline preload="metadata">
+                <source src="../assets/videos/capstone/run3_e2e.mp4" type="video/mp4">
+            </video>
+            <div class="p-4 bg-slate-900/90 border-t border-slate-800 text-xs font-mono text-primary-300">
+                Run #3 End-to-End Pipeline (Episode-Disjoint): FastDINO 2D&rarr;3D Segmentation &rarr; DPI-Net Rollout &rarr; 1 Hz Critic
+            </div>
+        </section>
+
+        <!-- Motivation & 191-Run Audit -->
+        <section class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4 text-slate-300 leading-relaxed">
+                <h2 class="text-2xl font-bold text-white">1. Why Open-Loop Dexterous Policies Waste So Much Time</h2>
+                <p>
+                    Working with a 54-DoF bimanual clinical setup (two 7-DoF VegaU arms + two 20-DoF Wuji hands) handling micropipettes and clear centrifuge tubes quickly humbled my assumptions about 3D perception and policy rollouts. Clear polypropylene tubes scatter active IR depth sensors, so our lab datasets only record <strong>4 synchronized RGB streams + 54-DoF joint angles</strong>.
+                </p>
+                <p>
+                    When I audited <strong>191 logged Isaac Lab trajectories</strong>, <strong>31.9% (61/191)</strong> quietly slipped the pipette during an in-hand drop-catch reorientation (<code>P7_DROP_CATCH</code>), <strong>70 episodes</strong> failed late at handover or stand return, and <strong>10 runs (5.2%)</strong> crashed the QP/IK solver. In one traced failure, the robot kept moving empty air through phases <code>P7.5&ndash;P11</code> for <strong>586 wall-clock seconds (~64% of the episode)</strong> before aborting.
+                </p>
+            </div>
+            <div class="lg:col-span-6 glass-card rounded-xl overflow-hidden p-3">
+                <img src="../assets/images/capstone/fig_s3_audit_light.png" alt="191-Run Failure Audit Chart" class="w-full rounded-lg">
+                <p class="text-xs font-mono text-slate-400 mt-2">Empirical failure audit across 191 logged VegaU + Wuji Isaac Lab runs.</p>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <h2 class="text-2xl font-bold text-white">2. Proposed Supervisory Architecture (4 RGB Cameras + Encoder Angles)</h2>
+            <p class="text-slate-300 leading-relaxed">
+                Instead of throwing away a 30&ndash;50 Hz VLA or MPC controller, I built a supervisory safety wrapper around it: (1) a depth-free 2D&rarr;3D perception front-end, (2) a <code>DPI-Net</code> particle world model that predicts 0.5&ndash;2.0 s contact physics ahead of actions, and (3) a two-tier &ge;1 Hz critic (<code>InternVL3-2B-hf</code> teacher + <code>397K</code> student) wired into a checkpoint state machine (<code>PROCEED</code>, <code>HOLD_MPC</code>, <code>RESUME(C_k)</code>, <code>RESTART</code>).
+            </p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                    <img src="../assets/images/capstone/fig_s2_ros2_arch.png" alt="4-Node ROS 2 Supervisory Architecture" class="w-full rounded-lg">
+                    <p class="text-xs font-mono text-slate-400 mt-2">Proposed 4-node ROS 2 supervisory stack wrapping the base controller.</p>
+                </div>
+                <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                    <img src="../assets/images/capstone/fig_weekly_2d3d.png" alt="2D to 3D Mesh and Particle Pipeline" class="w-full rounded-lg">
+                    <p class="text-xs font-mono text-slate-400 mt-2">Multi-view 2D RGB segmentation + SE(3) URDF FK &rarr; 3D mesh &amp; 160-particle cloud.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Demo Videos -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-white">3. Component &amp; Rollback Demo Videos</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <video class="w-full aspect-video bg-black" controls playsinline preload="metadata" poster="../assets/videos/capstone/run2_rollback_demo_poster.png">
+                        <source src="../assets/videos/capstone/run2_rollback_demo.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-4 space-y-1">
+                        <h3 class="text-sm font-bold text-white">Checkpoint Rollback Visualization</h3>
+                        <p class="text-xs text-slate-400">Real failure telemetry on <code>episode_000003</code> triggering <code>RESUME(CKPT_P10_RELEASE)</code>; Act 3 splices offline to nominal <code>episode_000000</code>.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <video class="w-full aspect-video bg-black" controls playsinline preload="metadata" poster="../assets/videos/capstone/run2_mesh_particles_poster.png">
+                        <source src="../assets/videos/capstone/run2_mesh_particles.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-4 space-y-1">
+                        <h3 class="text-sm font-bold text-white">4-View RGB &rarr; 3D Mesh &amp; Graph</h3>
+                        <p class="text-xs text-slate-400">60 hand particles + 100 object particles reconstructed from 4 RGB views &amp; 59-joint URDF FK.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <video class="w-full aspect-video bg-black" controls playsinline preload="metadata" poster="../assets/videos/capstone/run2_dexycb_3d_poster.png">
+                        <source src="../assets/videos/capstone/run2_dexycb_3d.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-4 space-y-1">
+                        <h3 class="text-sm font-bold text-white">DexYCB 4-Cam RGB-Only (2.17 mm)</h3>
+                        <p class="text-xs text-slate-400">DLT SVD triangulation across 487 real human grasps (+1.5 px noise) vs. 8-camera RGB-D ground truth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quantitative Results & World Model Chart -->
+        <section class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-4">
+                <h2 class="text-2xl font-bold text-white">4. Verified PACE-ICE L40S Benchmark Results</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+                        <thead class="text-primary-400 font-mono border-b border-slate-700">
+                            <tr><th class="py-2 pr-3">Module / Benchmark</th><th class="py-2 pr-3">Split / Scope</th><th class="py-2">Verified Result</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr><td class="py-2.5 pr-3 font-semibold">4-Cam DLT Hand MPJPE</td><td class="py-2.5 pr-3">DexYCB (487 frames)</td><td class="py-2.5 text-primary-300 font-mono">2.17 mm (+1.5 px noise)</td></tr>
+                            <tr><td class="py-2.5 pr-3 font-semibold">FastDINOAutoSegmenter</td><td class="py-2.5 pr-3">92,309 cam checks</td><td class="py-2.5 text-primary-300 font-mono">23.64 ms (42.3 Hz), 65.24 px err</td></tr>
+                            <tr><td class="py-2.5 pr-3 font-semibold">DPI-Net 0.5 s (Run #3)</td><td class="py-2.5 pr-3">4,177 ep-disjoint ticks</td><td class="py-2.5 text-primary-300 font-mono">4.02 CD (-66.4% vs PT 11.96)</td></tr>
+                            <tr><td class="py-2.5 pr-3 font-semibold">0.5 s Slip Detection (&gt;120 mm)</td><td class="py-2.5 pr-3">4,177 test ticks</td><td class="py-2.5 text-primary-300 font-mono">98.20% Acc / 98.76% F1</td></tr>
+                            <tr><td class="py-2.5 pr-3 font-semibold">DPI-Net 2.0 s Co-Train (Run #1)</td><td class="py-2.5 pr-3">282 test steps</td><td class="py-2.5 text-primary-300 font-mono">5.61 CD (-44.4% vs Robot-Only)</td></tr>
+                            <tr><td class="py-2.5 pr-3 font-semibold">397K Student Critic (Run #3)</td><td class="py-2.5 pr-3">44 unseen test eps</td><td class="py-2.5 text-primary-300 font-mono">86.57% phase / 278 Hz cached</td></tr>
+                            <tr><td class="py-2.5 pr-3 font-semibold">InternVL3-2B-hf (2.09B BF16)</td><td class="py-2.5 pr-3">PACE L40S</td><td class="py-2.5 text-primary-300 font-mono">3.09&ndash;3.25 Hz (4.28&ndash;9.87 GB)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="lg:col-span-5 glass-card rounded-2xl p-4 space-y-4">
+                <img src="../assets/images/capstone/fig_s9_wm_light.png" alt="World Model Scaling Chart" class="w-full rounded-lg">
+                <img src="../assets/images/capstone/clean_demo2_slip_rollback.png" alt="Slip Detection Timeline" class="w-full rounded-lg">
+            </div>
+        </section>
+
+        <!-- Honest Reflections & Next Steps -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 border-l-4 border-amber-500 space-y-4">
+            <h2 class="text-2xl font-bold text-white">5. Honest Findings &amp; Next Steps (Run #4)</h2>
+            <p class="text-slate-300 leading-relaxed">
+                Catching our own shortcuts taught me the most here. An earlier Run #2 pass gave an unrealistic 100% fault F1 because progress scalars leaked into proprioception and train/test frames weren't episode-disjoint. Once we removed all leakage in Run #3, we discovered why checking wrist-to-pipette separation <em>alone</em> flags nominal <code>P10&ndash;P11</code> stand releases alongside real drops (<code>54.55%</code> fixed / <code>29.55%</code> calibrated episode accuracy across 44 unseen episodes) &mdash; proving that tool-to-stand checks and PDDL skill-card gates belong together.
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-slate-300">
+                <li><strong>Run #4 20-Parallel PACE Suite:</strong> Benchmark <code>YOLO11-seg</code>, <code>Cutie</code>, <code>SAM 2 Hiera-Tiny</code>, <code>GroundingDINO + SAM 2</code>, and 4-view <code>DINOv2</code> + epipolar filtering on <code>DexYCB</code> before sweeping 0.1&ndash;5.0 s horizons with actuator noise.</li>
+                <li><strong>6D Tracking &amp; PDDL Integration:</strong> Integrate <code>FoundationPose</code> for CAD-level pipette/tube poses and couple tool-to-stand conditions into Peiyu's PDDL skill-card preconditions.</li>
+                <li><strong>Live Closed-Loop &amp; Hardware Transfer:</strong> Close the feedback loop inside live <code>Isaac Lab 3.0</code> stepping and deploy on the physical VegaU + dual Wuji cell.</li>
+            </ul>
+        </section>
+
+        <!-- Credits -->
+        <footer class="glass-card rounded-xl p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <strong class="text-white">Credits &amp; References:</strong> Advised by <strong>Prof. Ye Zhao</strong>, <strong>Jiming Ren</strong>, and collaborator <strong>Peiyu</strong> (Georgia Tech LIDAR Lab &amp; Emory clinical automation). Uses LIDAR Lab datasets (<code>HenryZ07/RFT-reference-trajectory</code>, <code>birbirll/vega-pipette-fail</code>), <em>DexYCB</em> (Chao et al., CVPR 2021), <em>DPI-Net</em> (Y. Li et al., ICLR 2019), <em>DexWM</em> (arXiv:2511.01177), <em>SAGE</em> (T. Shukla &amp; Z. Kira, arXiv:2603.27898), <em>SeeTraceAct</em> (arXiv:2606.02745), <em>Play2Perfect</em> (Lum et al., arXiv:2606.26428), <code>InternVL3-2B</code>, and <code>GroundingDINO</code>.
+        </footer>
+    </main>
+</body>
+</html>
