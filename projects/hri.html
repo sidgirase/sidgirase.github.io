@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beyond Words: HRI Clarification Study | Siddhesh Girase</title>
-    <meta name="description" content="CS 7633 Fall 2026: Evaluating verbal vs. gestural clarification strategies in uncertainty-aware robots on Hello Robot Stretch.">
+    <meta name="description" content="CS 7633 Fall 2026: 7-participant, 112-trial study on a physical Hello Robot Stretch 2 evaluating verbal vs. gestural clarification during ambiguous requests.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sidgirase.github.io/projects/hri.html">
+    <meta property="og:title" content="Beyond Words: Evaluating Verbal &amp; Gestural Clarification on Stretch 2">
+    <meta property="og:description" content="7 participants, 112 tabletop trials: gesture-only reach cut post-rejection wait from 48.2 s to 19.2 s while matching 26/28 eventual pickup success.">
+    <meta property="og:image" content="https://sidgirase.github.io/assets/images/hri/stretch_tabletop.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,13 +33,13 @@
 </head>
 <body class="antialiased selection:bg-primary-500 selection:text-white">
     <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="../index.html#research" class="text-sm font-mono text-primary-400 hover:text-white transition flex items-center gap-2">
                 <i class="fas fa-arrow-left"></i> Back to Portfolio
             </a>
-            <div class="flex items-center gap-4">
-                <a href="https://github.com/sidgirase/beyond-words-hri" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition">
-                    <i class="fab fa-github mr-1"></i> beyond-words-hri
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/sidgirase/beyond-words-hri/tree/final-study-gui" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition">
+                    <i class="fab fa-github mr-1"></i> beyond-words-hri (final-study-gui)
                 </a>
                 <a href="../assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-primary-600 text-white hover:bg-primary-500 transition">
                     <i class="fas fa-download mr-1"></i> Resume
@@ -43,48 +48,131 @@
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
         <header class="space-y-4">
-            <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">CS 7633 Human-Robot Interaction &middot; Fall 2026</span>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">CS 7633 Human-Robot Interaction &middot; Fall 2026</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Hello Robot Stretch 2 &middot; 7 Participants &middot; 112 Trials</span>
+            </div>
             <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
-                Beyond Words: Evaluating Verbal vs. Gestural Clarification in Robots
+                Beyond Words: Evaluating Verbal &amp; Gestural Clarification During Ambiguous Robot Instructions
             </h1>
             <p class="text-lg text-slate-400 leading-relaxed">
-                A controlled Wizard-of-Oz study on the Hello Robot Stretch 2/3 comparing how robots resolve ambiguous pickup instructions under clutter and time pressure.
+                When a robot reaches toward the wrong object, how soon can a person catch the mistake &mdash; and how long must they wait for another attempt?
             </p>
         </header>
 
-        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm text-amber-300 font-mono">
-            <i class="fas fa-hourglass-half mr-2"></i> Updated repository link, media, and 7-participant study results will be posted here shortly.
-        </div>
-
-        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
-            <h2 class="text-2xl font-bold text-white">Experimental Design (4 Counterbalanced Conditions &times; 24 Trials)</h2>
-            <p>
-                When a person asks a robot to pick up an ambiguous object (e.g., <em>"pick up a cup"</em> among two cups, or <em>"pick up a fruit"</em> among four fruits), asking verbose verbal questions slows down interaction, while blindly guessing risks picking the wrong item. We built a local-network experiment interface pairing participant target selection with an operator console controlling the physical Stretch robot across 2, 3, and 4 matching tabletop objects:
-            </p>
-            <div class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">A &mdash; Guess + Act + Verify</h3>
-                    <p class="text-slate-400">Robot immediately lifts a candidate, then asks Yes/No afterward.</p>
+        <!-- Stretch 2 Demo Video & Setup Photos -->
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 glass-card rounded-2xl overflow-hidden border border-slate-800">
+                <video class="w-full aspect-video bg-black" controls autoplay loop muted playsinline preload="metadata" poster="../assets/images/hri/stretch_tabletop.jpg">
+                    <source src="../assets/videos/hri/stretch_reach_demo.mp4" type="video/mp4">
+                </video>
+                <div class="p-3 bg-slate-900/90 border-t border-slate-800 text-xs font-mono text-primary-300">
+                    Physical Hello Robot Stretch 2 reaching over the 9-object ambiguous tabletop
                 </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">B &mdash; Text Only</h3>
-                    <p class="text-slate-400">Robot asks a named question on screen before moving.</p>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+                <div class="glass-card rounded-xl overflow-hidden p-3">
+                    <img src="../assets/images/hri/stretch_tabletop.jpg" alt="Hello Robot Stretch 2 and 9 tabletop objects" class="w-full h-48 object-cover rounded-lg">
+                    <p class="text-xs font-mono text-slate-400 mt-2">Physical tabletop layout: 9 objects with overlapping color and category attributes.</p>
                 </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">C &mdash; Gesture Only</h3>
-                    <p class="text-slate-400">Robot reaches partway toward the guessed object and pauses for Yes/No.</p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">D &mdash; Text + Gesture</h3>
-                    <p class="text-slate-400">Robot begins reaching immediately, then shows named text after a 3 s delay.</p>
+                <div class="glass-card rounded-xl overflow-hidden p-3">
+                    <img src="../assets/images/hri/participant_gui.png" alt="Participant web interface map" class="w-full rounded-lg">
+                    <p class="text-xs font-mono text-slate-400 mt-2">Participant browser interface: private target selection + ambiguous prompt.</p>
                 </div>
             </div>
         </section>
 
+        <!-- Study Design -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+            <h2 class="text-2xl font-bold text-white">1. Study Design (7 Participants &middot; 112 Trials on Stretch 2)</h2>
+            <p>
+                If you tell a robot <em>"pick up a cube"</em> on a table with both a blue cube and a green cube, counting only final pickup success hides a real physical cost: if the robot guesses wrong and lifts the green cube before asking, a rejection forces a slow physical reset. With teammates <strong>Om Shivam Verma</strong> and <strong>Rena Nakashima</strong>, I ran a 7-participant within-subjects Wizard-of-Oz study (112 total trials: 57 two-candidate and 55 three-candidate requests) across four counterbalanced confirmation strategies:
+            </p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 text-sm">
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">A &mdash; Act first</h3>
+                    <p class="text-slate-400 text-xs">Robot lifts the candidate and holds it in view; rejection triggers a full physical reset.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">B &mdash; Ask only</h3>
+                    <p class="text-slate-400 text-xs">Arm stays still while the website speaks and displays the named candidate (1.5 s retry delay).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">C &mdash; Gesture only</h3>
+                    <p class="text-slate-400 text-xs">Stretch 2 reaches partway toward the candidate and pauses short of contact; Yes/No without naming.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <h3 class="font-bold text-white mb-1">D &mdash; Ask + gesture</h3>
+                    <p class="text-slate-400 text-xs">Begins the same partial reach while scheduling the spoken question 5 s after gesture start.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aggregate Quantitative Results -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <h2 class="text-2xl font-bold text-white">2. Aggregate Findings Across 112 Trials</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+                    <thead class="text-primary-400 font-mono border-b border-slate-700">
+                        <tr>
+                            <th class="py-2 pr-3">Condition</th>
+                            <th class="py-2 pr-3">First Match</th>
+                            <th class="py-2 pr-3">Response Agreement</th>
+                            <th class="py-2 pr-3">Eventual Success</th>
+                            <th class="py-2 pr-3">Median Time</th>
+                            <th class="py-2">Wait After Rejection</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        <tr><td class="py-2.5 pr-3 font-semibold text-white">Act first (A)</td><td class="py-2.5 pr-3">11 / 28</td><td class="py-2.5 pr-3">48 / 50 (96%)</td><td class="py-2.5 pr-3 text-primary-300 font-mono">26 / 28 (93%)</td><td class="py-2.5 pr-3">77.9 s</td><td class="py-2.5 text-amber-300 font-mono">48.2 s</td></tr>
+                        <tr><td class="py-2.5 pr-3 font-semibold text-white">Ask only (B)</td><td class="py-2.5 pr-3">13 / 28</td><td class="py-2.5 pr-3">40 / 46 (87%)</td><td class="py-2.5 pr-3">23 / 28 (82%)</td><td class="py-2.5 pr-3 text-primary-300 font-mono">50.8 s</td><td class="py-2.5 font-mono">1.5 s</td></tr>
+                        <tr><td class="py-2.5 pr-3 font-semibold text-white">Gesture only (C)</td><td class="py-2.5 pr-3">13 / 28</td><td class="py-2.5 pr-3 text-primary-300 font-mono">43 / 45 (96%)</td><td class="py-2.5 pr-3 text-primary-300 font-mono">26 / 28 (93%)</td><td class="py-2.5 pr-3">52.6 s</td><td class="py-2.5 text-primary-300 font-mono">19.2 s</td></tr>
+                        <tr><td class="py-2.5 pr-3 font-semibold text-white">Ask + gesture (D)</td><td class="py-2.5 pr-3">13 / 28</td><td class="py-2.5 pr-3">40 / 43 (93%)</td><td class="py-2.5 pr-3">25 / 28 (89%)</td><td class="py-2.5 pr-3">57.5 s</td><td class="py-2.5 font-mono">21.1 s</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 pt-2">
+                <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                    <img src="../assets/images/hri/trial_outcomes.png" alt="Trial outcomes by condition" class="w-full rounded bg-white p-1">
+                    <p class="text-xs font-mono text-slate-400 mt-2">Trial outcomes: Gesture only and Act first both succeeded on 26 of 28 trials.</p>
+                </div>
+                <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                    <img src="../assets/images/hri/response_agreement.png" alt="Participant response agreement" class="w-full rounded bg-white p-1">
+                    <p class="text-xs font-mono text-slate-400 mt-2">With gesture alone, participants accepted 13/13 first matches and rejected 13/15 mismatches.</p>
+                </div>
+                <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                    <img src="../assets/images/hri/completion_time.png" alt="Median completion time across 7 participants" class="w-full rounded bg-white p-1">
+                    <p class="text-xs font-mono text-slate-400 mt-2">6 of 7 participants were faster in Ask only than Act first (mean paired diff 23.4 s).</p>
+                </div>
+                <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                    <img src="../assets/images/hri/task_time_first_guess.png" alt="Task time by first guess accuracy" class="w-full rounded bg-white p-1">
+                    <p class="text-xs font-mono text-slate-400 mt-2">Act first was fastest when right (39.3 s) but ballooned to 108.7 s after a wrong guess.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjective Ratings & Honest Limits -->
+        <section class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-4 text-slate-300 leading-relaxed">
+                <h2 class="text-2xl font-bold text-white">3. Post-Condition Ratings &amp; Statistical Honesty</h2>
+                <p>
+                    On 7-point scales across all 28 blocks, <strong>Gesture only (C)</strong> achieved the lowest mean frustration (<code>1.86</code>) and workload (<code>1.86</code>) and the highest understandability (<code>5.64</code>), tying <strong>Ask only</strong> for highest trust (<code>5.21</code>). Correct first guesses correlated with higher perceived competence (<code>r = 0.55</code>) and showed little link to trust (<code>r = -0.01</code>).
+                </p>
+                <p class="text-sm text-slate-400">
+                    <strong>Exploratory scope:</strong> With 7 participants, none of the eight four-condition comparisons reached significance after Holm correction (smallest adjusted <code>p = .588</code>), and the website chime/buttons cued when to respond. What stood out clearly is that <em>recovery time after a rejection</em> exposes a physical undo cost that final success rates completely hide.
+                </p>
+            </div>
+            <div class="lg:col-span-6 glass-card rounded-xl p-4">
+                <img src="../assets/images/hri/post_ratings.png" alt="Post-condition ratings heatmap" class="w-full rounded-lg bg-white p-1">
+                <p class="text-xs font-mono text-slate-400 mt-2">Mean 1&ndash;7 ratings across 7 participants (all 28 questionnaires complete).</p>
+            </div>
+        </section>
+
         <footer class="glass-card rounded-xl p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            <strong class="text-white">Credits &amp; References:</strong> Built with CS 7633 teammates <strong>Om Shivam Verma</strong> &amp; <strong>Rena Nakashima</strong> on the Hello Robot Stretch platform; motivated by selective clarification &amp; legible motion literature (Whitney et al.; Do&#287;an et al.; Dragan et al.; Ren et al. 2023).
+            <strong class="text-white">Credits &amp; References:</strong> Joint CS 7633 Fall 2026 research by <strong>Om Shivam Verma</strong>, <strong>Rena Nakashima</strong>, and <strong>Siddhesh Girase</strong> on Hello Robot Stretch 2 (aggregate anonymized results reported with full participant debrief consent). Motivated by Mahadevan et al. (2025), Dragan et al. (2013), Whitney et al. (2017), Ren et al. (2023), Lin et al. (2026), Saupp&eacute; &amp; Mutlu (2014), Do&#287;an et al. (2022), K&ouml;rber (2019), and Riek (2012).
         </footer>
     </main>
 </body>
