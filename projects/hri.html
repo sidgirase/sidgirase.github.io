@@ -92,27 +92,40 @@
         </section>
 
         <!-- Study Design -->
-        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
-            <h2 class="text-2xl font-bold text-white">1. Study Design (7 Participants &middot; 112 Trials on Stretch 2)</h2>
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 text-slate-300 leading-relaxed">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl font-bold text-white">1. Study Design (7 Participants &middot; 112 Trials on Stretch 2)</h2>
+                <a href="../index.html#event-hri-rail" class="px-3.5 py-1.5 text-xs font-mono rounded-lg bg-primary-500/15 text-primary-300 border border-primary-500/40 hover:bg-primary-500/25 hover:text-white transition">
+                    <i class="fas fa-images mr-1.5"></i>View RAIL Lab &amp; Amazon Evo Board &rarr;
+                </a>
+            </div>
             <p>
                 If you tell a robot <em>"pick up a cube"</em> on a table with both a blue cube and a green cube, counting only final pickup success hides a real physical cost: if the robot guesses wrong and lifts the green cube before asking, a rejection forces a slow physical reset. With teammates <strong>Om Shivam Verma</strong> and <strong>Rena Nakashima</strong>, I ran a 7-participant within-subjects Wizard-of-Oz study (112 total trials: 57 two-candidate and 55 three-candidate requests) across four counterbalanced confirmation strategies:
             </p>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 text-sm">
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">A &mdash; Act first</h3>
-                    <p class="text-slate-400 text-xs">Robot lifts the candidate and holds it in view; rejection triggers a full physical reset.</p>
+            <div class="grid md:grid-cols-12 gap-6 items-center pt-2">
+                <div class="md:col-span-5 max-w-[260px] mx-auto w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                    <video class="w-full aspect-[9/16] bg-black block" controls muted playsinline preload="metadata">
+                        <source src="../assets/gallery/hri_all_4_conditions_study.mp4" type="video/mp4">
+                    </video>
+                    <p class="p-2.5 text-[11px] font-mono text-primary-300 border-t border-slate-800">All 4 Study Conditions Walkthrough (4:12)</p>
                 </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">B &mdash; Ask only</h3>
-                    <p class="text-slate-400 text-xs">Arm stays still while the website speaks and displays the named candidate (1.5 s retry delay).</p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">C &mdash; Gesture only</h3>
-                    <p class="text-slate-400 text-xs">Stretch 2 reaches partway toward the candidate and pauses short of contact; Yes/No without naming.</p>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <h3 class="font-bold text-white mb-1">D &mdash; Ask + gesture</h3>
-                    <p class="text-slate-400 text-xs">Begins the same partial reach while scheduling the spoken question 5 s after gesture start.</p>
+                <div class="md:col-span-7 grid sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <h3 class="font-bold text-white mb-1">A &mdash; Act first</h3>
+                        <p class="text-slate-400 text-xs">Robot lifts the candidate and holds it in view; rejection triggers a full physical reset.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <h3 class="font-bold text-white mb-1">B &mdash; Ask only</h3>
+                        <p class="text-slate-400 text-xs">Arm stays still while the website speaks and displays the named candidate (1.5 s retry delay).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <h3 class="font-bold text-white mb-1">C &mdash; Gesture only</h3>
+                        <p class="text-slate-400 text-xs">Stretch 2 reaches partway toward the candidate and pauses short of contact; Yes/No without naming.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <h3 class="font-bold text-white mb-1">D &mdash; Ask + gesture</h3>
+                        <p class="text-slate-400 text-xs">Begins the same partial reach while scheduling the spoken question 5 s after gesture start.</p>
+                    </div>
                 </div>
             </div>
         </section>

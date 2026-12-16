@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patent No. 503415: Local Positioning, Navigation &amp; Path Planning | Siddhesh Girase</title>
+    <meta name="description" content="Indian Patent No. 503415 (App. 201821002647, Granted Jan 2024): Vision-based multi-robot local positioning, virtual line tracing, and vector-field navigation.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sidgirase.github.io/projects/patent.html">
+    <meta property="og:title" content="Indian Patent No. 503415: Local Positioning &amp; Multi-Robot Path Planning">
+    <meta property="og:description" content="Overhead vision-based multi-robot navigation without physical floor tape or expensive onboard sensors.">
+    <meta property="og:image" content="https://sidgirase.github.io/assets/patent/multibot_navigation_and_ui.jpeg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Fira Code', 'monospace'] },
+                    colors: {
+                        slate: { 850: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        primary: { 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; }
+        .glass-card { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.09); }
+        main p:not(.font-mono):not(.text-2xl):not(.no-justify),
+        main li,
+        footer p {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-500 selection:text-white">
+    <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="../index.html#publications" class="text-sm font-mono text-primary-400 hover:text-white transition flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Publications
+            </a>
+            <div class="flex items-center gap-3">
+                <a href="../assets/patent/0_Patent_Certificate.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-slate-800 text-white border border-slate-700 hover:border-primary-400 transition">
+                    <i class="fas fa-certificate mr-1 text-primary-400"></i> Certificate PDF
+                </a>
+                <a href="../assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-primary-600 text-white hover:bg-primary-500 transition">
+                    <i class="fas fa-download mr-1"></i> Resume
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <!-- Header -->
+        <header class="space-y-4">
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">Indian Patent No. 503415 &middot; Granted Jan 2024</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Application No. 201821002647</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">PSP-IP Innovation Award</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+                Local Positioning, Monitoring, Navigation &amp; Path Planning
+            </h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                Co-invented an overhead camera-guided multi-robot positioning and navigation architecture that replaces rigid floor-tape tracks and costly per-robot LIDAR stacks with centralized vision localization, virtual line tracing, and vector-field routing.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="../assets/patent/0_Patent_Certificate.pdf" target="_blank" class="px-4 py-2 text-xs font-mono rounded-lg bg-primary-500/15 text-primary-300 border border-primary-500/40 hover:bg-primary-500/25 hover:text-white transition inline-flex items-center gap-2">
+                    <i class="fas fa-certificate"></i> Official Patent Certificate (PDF)
+                </a>
+                <a href="../assets/patent/201821002647_patent_specification.pdf" target="_blank" class="px-4 py-2 text-xs font-mono rounded-lg bg-slate-800 text-slate-200 border border-slate-700 hover:border-primary-400 hover:text-white transition inline-flex items-center gap-2">
+                    <i class="fas fa-file-pdf text-primary-400"></i> Complete Patent Specification &amp; Drawings (PDF)
+                </a>
+            </div>
+        </header>
+
+        <!-- Primary 4-Minute Scenarios Demo -->
+        <section class="glass-card rounded-2xl overflow-hidden border border-slate-800">
+            <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
+                <source src="../assets/patent/lps_v2_with_scenarios.mp4" type="video/mp4">
+            </video>
+            <div class="p-4 bg-slate-900/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span class="text-primary-300">LPS v2 Multi-Scenario Navigation (~4 min walkthrough: waypoint scheduling, intersection conflicts &amp; dynamic rerouting)</span>
+                <a href="../assets/patent/lps_v2_with_scenarios.mp4" download="lps_v2_with_scenarios.mp4" class="text-slate-400 hover:text-white transition"><i class="fas fa-download mr-1"></i>Download MP4</a>
+            </div>
+        </section>
+
+        <!-- How the System Works -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+            <h2 class="text-2xl font-bold text-white">1. System Architecture &amp; Key Idea</h2>
+            <p>
+                Conventional factory AGVs either follow brittle physical magnetic/optical tape on the floor or require expensive 3D LIDAR and compute payloads on every single chassis. Instead, we mount fixed overhead cameras above the workspace to localize fiducially tagged mobile platforms in a shared global frame, compute collision-free paths centrally using vector-field routing and software-defined virtual tracks, and stream compact velocity/heading commands to low-cost differential-drive robots.
+            </p>
+        </section>
+
+        <!-- Additional Videos & Figures -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-white">2. Supporting Demos, Simulation &amp; Telemetry HUD</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800">
+                    <video class="w-full aspect-video bg-black border-b border-slate-800" controls preload="metadata" playsinline>
+                        <source src="../assets/patent/lps_v2_top_view_with_live_analysis.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-5 space-y-2 flex-grow">
+                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
+                            <span>LPS v2 Top-View Live Analysis (0:26)</span>
+                            <a href="../assets/patent/lps_v2_top_view_with_live_analysis.mp4" download="lps_v2_top_view_with_live_analysis.mp4" class="hover:text-white"><i class="fas fa-download"></i></a>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Ceiling-camera live tracking view showing pose detection, heading estimation, and planned path telemetry overlaid on active robots.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800">
+                    <video class="w-full aspect-video bg-black border-b border-slate-800" controls preload="metadata" playsinline>
+                        <source src="../assets/patent/virtual_line_tracer.mp4" type="video/mp4">
+                    </video>
+                    <div class="p-5 space-y-2 flex-grow">
+                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
+                            <span>Virtual Line Tracer (0:34)</span>
+                            <a href="../assets/patent/virtual_line_tracer.mp4" download="virtual_line_tracer.mp4" class="hover:text-white"><i class="fas fa-download"></i></a>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Replaces taped factory lanes with reconfigurable software splines tracked in closed loop through the overhead vision stream.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800">
+                    <a href="../assets/patent/multibot_navigation_and_ui.jpeg" target="_blank" class="block bg-black border-b border-slate-800">
+                        <img src="../assets/patent/multibot_navigation_and_ui.jpeg" alt="Multi-robot localization and operator UI" class="w-full aspect-video object-contain hover:opacity-90 transition">
+                    </a>
+                    <div class="p-5 space-y-2 flex-grow">
+                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
+                            <span>Multi-Bot Localization &amp; Control HUD</span>
+                            <a href="../assets/patent/multibot_navigation_and_ui.jpeg" download="multibot_navigation_and_ui.jpeg" class="hover:text-white"><i class="fas fa-download"></i></a>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Centralized operator dashboard displaying robot IDs, assigned waypoints, corridor reservations, and conflict zones.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800">
+                    <a href="../assets/patent/simulation_of_path_vectors.jpeg" target="_blank" class="block bg-black border-b border-slate-800">
+                        <img src="../assets/patent/simulation_of_path_vectors.jpeg" alt="Potential and vector field simulation for obstacle avoidance" class="w-full aspect-video object-contain hover:opacity-90 transition">
+                    </a>
+                    <div class="p-5 space-y-2 flex-grow">
+                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
+                            <span>Path Vector Field Simulation</span>
+                            <a href="../assets/patent/simulation_of_path_vectors.jpeg" download="simulation_of_path_vectors.jpeg" class="hover:text-white"><i class="fas fa-download"></i></a>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Vector-field path simulation used to validate collision avoidance and dynamic rerouting prior to physical hardware runs.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Patent Documents -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-white">3. Official Patent Filings &amp; Documentation</h2>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <a href="../assets/patent/0_Patent_Certificate.pdf" target="_blank" class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-primary-500/50 transition flex items-start gap-3">
+                    <i class="fas fa-certificate text-2xl text-primary-400 mt-1"></i>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Granted Patent Certificate (No. 503415)</h3>
+                        <p class="text-xs text-slate-400 mt-1">Official grant certificate issued by the Indian Patent Office (Jan 2024, 20-year term from Jan 2018 filing).</p>
+                    </div>
+                </a>
+                <a href="../assets/patent/201821002647_patent_specification.pdf" target="_blank" class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-primary-500/50 transition flex items-start gap-3">
+                    <i class="fas fa-file-pdf text-2xl text-primary-400 mt-1"></i>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Complete Patent Specification (201821002647)</h3>
+                        <p class="text-xs text-slate-400 mt-1">Full technical claims, overhead calibration geometry, virtual track state machine, and system block diagrams.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer class="glass-card rounded-xl p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <strong class="text-white">Inventors &amp; Credits:</strong> <strong>Prof. Milind Patwardhan</strong>, <strong>Nikhil Mahajan</strong>, <strong>Jairaj Jangle</strong>, <strong>Siddhesh Girase</strong>, and <strong>Anant Gavali</strong> (Vishwakarma Institute of Technology, Pune). Sponsored under the <strong>PSP-IP Innovation Award</strong> (Apr 2018).
+        </footer>
+    </main>
+</body>
+</html>

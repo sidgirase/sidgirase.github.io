@@ -96,6 +96,11 @@
             text-justify: inter-word;
             hyphens: auto;
         }
+        /* Keep Experience titles/subtitles cleanly aligned regardless of body text justification */
+        #experience h3,
+        #experience h4 {
+            text-align: left;
+        }
         /* Continuous LinkedIn-style rolling cover marquee */
         @keyframes coverRoll {
             0% { transform: translateX(0); }
@@ -597,71 +602,81 @@
                 Experience <span class="text-primary-500 ml-2 font-mono text-2xl">.03</span>
             </h2>
 
-            <div class="space-y-10 relative border-l border-slate-800 ml-4 md:ml-0">
+            <div class="space-y-10 relative border-l border-slate-800 md:border-l-0 ml-4 md:ml-0">
+                <!-- Centered vertical spine on desktop -->
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-800 -translate-x-1/2"></div>
 
-                <!-- Role 1: GT LIDAR + TISRL -->
+                <!-- Role 1 (Right): GT LIDAR + TISRL -->
                 <div class="relative pl-8 md:pl-0">
-                    <div class="md:flex items-center justify-between md:flex-row-reverse group">
-                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-primary-500 rounded-full border-4 border-slate-900"></div>
-                        <div class="md:w-[45%] mb-2 md:mb-0 text-left md:pr-12">
+                    <div class="md:flex items-center justify-between group">
+                        <div class="absolute left-[-5px] top-6 md:left-1/2 md:-translate-x-1/2 w-3 h-3 bg-primary-500 rounded-full border-4 border-slate-900 z-10"></div>
+                        <div class="md:w-[46%] mb-2 md:mb-0 text-left md:text-right md:pr-8">
                             <span class="font-mono text-primary-400 text-sm">2026 &ndash; Present</span>
                         </div>
-                        <div class="md:w-[45%] glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
-                            <h3 class="text-lg font-bold text-white">Graduate Robotics Researcher</h3>
-                            <h4 class="text-primary-400 text-sm mb-3">LIDAR Lab (Capstone) &amp; TISRL Intern (Summer 2026) &middot; Georgia Tech</h4>
-                            <p class="text-slate-400 text-sm leading-relaxed">
-                                Building multi-view RGB-only 3D world models and 1 Hz VLM safety critics for bimanual clinical manipulation (Emory FlowConductor). Previously completed a Summer 2026 internship at TISRL working with Children's Healthcare of Atlanta (CHOA) on firmware/edge inference, sensor AI perception, and hospital redeployment of the PIPS soft-robotic system.
-                            </p>
+                        <div class="md:w-[46%] md:pl-8">
+                            <div class="glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
+                                <h3 class="text-lg font-bold text-white">Graduate Robotics Researcher</h3>
+                                <h4 class="text-primary-400 text-sm mb-3">LIDAR Lab (Capstone) &amp; TISRL Intern (Summer 2026) &middot; Georgia Tech</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    Building multi-view RGB-only 3D world models and 1 Hz VLM safety critics for bimanual clinical manipulation (Emory FlowConductor). Previously completed a Summer 2026 internship at TISRL working with Children's Healthcare of Atlanta (CHOA) on firmware/edge inference, sensor AI perception, and hospital redeployment of the PIPS soft-robotic system.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Role 2: IIT Bombay -->
+                <!-- Role 2 (Left): IIT Bombay -->
                 <div class="relative pl-8 md:pl-0">
                     <div class="md:flex items-center justify-between group">
-                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition"></div>
-                        <div class="md:w-[45%] mb-2 md:mb-0 md:pr-12 glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
-                            <h3 class="text-lg font-bold text-white">Research Engineer (Robotics / AI)</h3>
-                            <h4 class="text-primary-400 text-sm mb-3">ARMS / Embedded Controls Lab, IIT Bombay</h4>
-                            <p class="text-slate-400 text-sm leading-relaxed">
-                                Under Prof. Leena Vachhani, I extended Strapdown Inertial Navigation Systems (SINS) for offline trajectory estimation in GPS-denied pipelines (iPIGs), combining Extended Kalman Filters, Lagrangian multipliers, and trajectory self-calibration (&gt;95% trajectory accuracy).
-                            </p>
+                        <div class="absolute left-[-5px] top-6 md:left-1/2 md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition z-10"></div>
+                        <div class="md:w-[46%] md:pr-8 mb-2 md:mb-0">
+                            <div class="glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
+                                <h3 class="text-lg font-bold text-white">Research Engineer (Robotics / AI)</h3>
+                                <h4 class="text-primary-400 text-sm mb-3">ARMS / Embedded Controls Lab, IIT Bombay</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    Under Prof. Leena Vachhani, I extended Strapdown Inertial Navigation Systems (SINS) for offline trajectory estimation in GPS-denied pipelines (iPIGs), combining Extended Kalman Filters, Lagrangian multipliers, and trajectory self-calibration (&gt;95% trajectory accuracy).
+                                </p>
+                            </div>
                         </div>
-                        <div class="md:w-[45%] md:pl-12">
+                        <div class="md:w-[46%] md:pl-8 text-left">
                             <span class="font-mono text-slate-400 text-sm">Sep 2024 &ndash; Aug 2025</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Role 3: AFour -->
+                <!-- Role 3 (Right): AFour -->
                 <div class="relative pl-8 md:pl-0">
-                    <div class="md:flex items-center justify-between md:flex-row-reverse group">
-                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition"></div>
-                        <div class="md:w-[45%] mb-2 md:mb-0 text-left md:pr-12">
+                    <div class="md:flex items-center justify-between group">
+                        <div class="absolute left-[-5px] top-6 md:left-1/2 md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition z-10"></div>
+                        <div class="md:w-[46%] mb-2 md:mb-0 text-left md:text-right md:pr-8">
                             <span class="font-mono text-slate-400 text-sm">Jan 2023 &ndash; Aug 2024</span>
                         </div>
-                        <div class="md:w-[45%] glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
-                            <h3 class="text-lg font-bold text-white">Lead SDE (AI / ML)</h3>
-                            <h4 class="text-primary-400 text-sm mb-3">AFour Technologies (ACL Digital)</h4>
-                            <p class="text-slate-400 text-sm leading-relaxed">
-                                Led R&amp;D deploying custom and Hugging Face LLMs on AWS SageMaker and GCP Vertex AI. Architected Dockerized ETL, training, and RAG inference pipelines while serving as technical POC for US-based clients.
-                            </p>
+                        <div class="md:w-[46%] md:pl-8">
+                            <div class="glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
+                                <h3 class="text-lg font-bold text-white">Lead SDE (AI / ML)</h3>
+                                <h4 class="text-primary-400 text-sm mb-3">AFour Technologies (ACL Digital)</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    Led R&amp;D deploying custom and Hugging Face LLMs on AWS SageMaker and GCP Vertex AI. Architected Dockerized ETL, training, and RAG inference pipelines while serving as technical POC for US-based clients.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Role 4: Seagate -->
+                <!-- Role 4 (Left): Seagate -->
                 <div class="relative pl-8 md:pl-0">
                     <div class="md:flex items-center justify-between group">
-                        <div class="absolute left-[-5px] top-0 md:left-1/2 md:transform md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition"></div>
-                        <div class="md:w-[45%] mb-2 md:mb-0 md:pr-12 glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
-                            <h3 class="text-lg font-bold text-white">Engineer II (AI / ML) &amp; Intern</h3>
-                            <h4 class="text-primary-400 text-sm mb-3">Seagate Technology</h4>
-                            <p class="text-slate-400 text-sm leading-relaxed">
-                                Built NLP log failure classifiers, wafer misalignment CV detectors (FPR &lt; 5%, image quality FNR reduced ~90%), and XGBoost + Linear Programming prognostic tools for cloud SSD/HDD reliability.
-                            </p>
+                        <div class="absolute left-[-5px] top-6 md:left-1/2 md:-translate-x-1/2 w-3 h-3 bg-slate-600 rounded-full border-4 border-slate-900 group-hover:bg-primary-500 transition z-10"></div>
+                        <div class="md:w-[46%] md:pr-8 mb-2 md:mb-0">
+                            <div class="glass-card p-6 rounded-xl hover:border-primary-500/50 transition">
+                                <h3 class="text-lg font-bold text-white">Engineer II (AI / ML) &amp; Intern</h3>
+                                <h4 class="text-primary-400 text-sm mb-3">Seagate Technology</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">
+                                    Built NLP log failure classifiers, wafer misalignment CV detectors (FPR &lt; 5%, image quality FNR reduced ~90%), and XGBoost + Linear Programming prognostic tools for cloud SSD/HDD reliability.
+                                </p>
+                            </div>
                         </div>
-                        <div class="md:w-[45%] md:pl-12">
+                        <div class="md:w-[46%] md:pl-8 text-left">
                             <span class="font-mono text-slate-400 text-sm">Jan 2019 &ndash; Jan 2023</span>
                         </div>
                     </div>
@@ -790,35 +805,36 @@
                         <i class="fas fa-check-circle mr-1.5"></i> Patent No. 503415 &middot; Granted
                     </div>
                     <div class="pr-40 sm:pr-48">
-                        <h3 class="text-lg font-bold text-white">Patent: Local Positioning, Monitoring, Navigation and Path Planning</h3>
+                        <h3 class="text-lg font-bold text-white">
+                            <a href="projects/patent.html" class="hover:text-primary-400 transition">Patent: Local Positioning, Monitoring, Navigation and Path Planning</a>
+                        </h3>
                         <p class="text-primary-400 text-sm mb-1 no-justify">Indian Patent Application No. 201821002647 (Granted Jan 2024)</p>
                         <p class="text-slate-500 text-xs italic mb-2 no-justify">Authors: Prof. Milind Patwardhan, Nikhil Mahajan, Jairaj Jangle, Siddhesh Girase, Anant Gavali</p>
                         <p class="text-slate-400 text-sm">Co-invented a vision-based navigation system using aerial camera feeds for multi-robot path planning and dynamic obstacle avoidance without physical line tracing or costly onboard sensors.</p>
                     </div>
 
-                    <!-- Featured Single Video & Certificate / Expandable Media Button -->
+                    <!-- Featured LPS v2 Multi-Scenario Navigation Video & Consistent "Read More" Link -->
                     <div class="pt-4 border-t border-slate-800/80 grid md:grid-cols-12 gap-5 items-center">
-                        <div class="md:col-span-5 rounded-xl overflow-hidden bg-slate-950/80 border border-slate-800 cursor-pointer group" onclick="openPatentModal()" title="Click to inspect all patent demos, figures, and specifications">
-                            <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline onclick="event.stopPropagation()">
-                                <source src="assets/patent/lps_v2_top_view_with_live_analysis.mp4" type="video/mp4">
+                        <div class="md:col-span-6 rounded-xl overflow-hidden bg-slate-950/80 border border-slate-800">
+                            <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
+                                <source src="assets/patent/lps_v2_with_scenarios.mp4" type="video/mp4">
                             </video>
-                            <div class="px-3 py-2 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800 group-hover:text-primary-300 transition">
-                                <span>Featured Demo: Top-View Live Analysis</span>
-                                <i class="fas fa-expand-alt text-primary-400"></i>
+                            <div class="px-3 py-2 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800">
+                                <span>LPS v2 Multi-Scenario Navigation</span>
+                                <span class="text-primary-400">~4 min demo</span>
                             </div>
                         </div>
-                        <div class="md:col-span-7 space-y-3">
+                        <div class="md:col-span-6 space-y-4">
                             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                Replaced physical floor tape and onboard LIDARs with overhead camera localization, virtual line tracing, and vector-field routing across multiple mobile agents.
+                                Replaced physical floor tape and onboard LIDARs with overhead camera localization, virtual line tracing, and vector-field routing across multiple mobile agents. See the dedicated patent page for the full specification PDF, certificate, simulation plots, and additional clips.
                             </p>
-                            <div class="flex flex-wrap items-center gap-3">
-                                <a href="assets/patent/0_Patent_Certificate.pdf" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary-500/10 border border-primary-500/35 text-xs font-mono text-primary-300 hover:bg-primary-500/20 hover:text-white transition">
-                                    <i class="fas fa-certificate"></i> Patent Certificate (PDF)
-                                    <i class="fas fa-external-link-alt text-[10px] opacity-75"></i>
+                            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                                <a href="assets/patent/0_Patent_Certificate.pdf" target="_blank" class="text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                                    <i class="fas fa-certificate text-primary-400"></i> Patent Certificate (PDF)
                                 </a>
-                                <button type="button" onclick="openPatentModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200 hover:border-primary-500/60 hover:text-white transition">
-                                    <i class="fas fa-photo-video text-primary-400"></i> View Full Demos &amp; Spec Docs (5 Items)
-                                </button>
+                                <a href="projects/patent.html" class="text-primary-400 hover:text-primary-300 font-semibold transition">
+                                    Read More &rarr;
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -928,7 +944,7 @@
         </div>
     </section>
 
-    <!-- Robotics Events & Field Gallery -->
+    <!-- Robotics Events & Field Gallery (Separate Display Boards) -->
     <section id="gallery" class="py-20 bg-slate-900/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -938,7 +954,7 @@
                         <span class="ml-4 h-px bg-slate-700 w-24 hidden sm:inline-block"></span>
                     </h2>
                     <p class="text-slate-400 text-sm mt-2 max-w-2xl prose-justify">
-                        Snapshots and clips from Georgia Tech labs, Physical AI showcases, HRI studies, and autonomous systems spotted around Atlanta and beyond.
+                        Dedicated display boards from Georgia Tech robotics showcases, lab hardware sessions, HRI user studies, and autonomous systems around Atlanta and NYC.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-mono">
@@ -949,149 +965,298 @@
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="gallery-grid">
+            <div class="space-y-8" id="gallery-grid">
                 <!-- 1. IRIM Robotics Days for Industry (Dec 2-3, 2026) -->
-                <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800/90" data-cat="labs">
-                    <div class="grid grid-cols-3 gap-0.5 bg-slate-950 h-56 shrink-0 overflow-hidden cursor-pointer">
-                        <div class="col-span-2 h-full min-h-0 overflow-hidden">
-                            <img src="assets/gallery/irim_poster_siddhesh.jpg" alt="Siddhesh presenting Capstone poster at IRIM Robotics Day" class="w-full h-full object-cover object-top hover:opacity-90 transition" onclick="openLightbox('assets/gallery/irim_poster_siddhesh.jpg', 'IRIM Robotics Days for Industry (Dec 2, 2026): Presenting Closed-Loop 3D World Models & 1 Hz Safety Critics.')">
-                        </div>
-                        <div class="grid grid-rows-2 gap-0.5 h-full min-h-0 overflow-hidden">
-                            <div class="h-full min-h-0 overflow-hidden">
-                                <img src="assets/gallery/irim_poster_closeup.jpg" alt="Capstone poster closeup" class="w-full h-full object-cover hover:opacity-90 transition" onclick="openLightbox('assets/gallery/irim_poster_closeup.jpg', 'Poster Breakdown: Multi-View 3D Reconstruction, DPI-Net World Models & Agentic VLM Rollback.')">
+                <article id="event-irim" class="gallery-item glass-card rounded-2xl p-6 sm:p-7 border border-slate-800/90 space-y-5 scroll-mt-24" data-cat="labs">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
+                                <span>Dec 2&ndash;3, 2026</span>
+                                <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">Klaus Building &middot; GT IRIM</span>
                             </div>
-                            <div class="h-full min-h-0 overflow-hidden">
-                                <img src="assets/gallery/irim_klaus_announcement.jpg" alt="Klaus Building screen announcing IRIM Robotics Days & NVIDIA keynote" class="w-full h-full object-cover hover:opacity-90 transition" onclick="openLightbox('assets/gallery/irim_klaus_announcement.jpg', 'IRIM 2026 Robotics Days (Dec 2–3, 2026 · Klaus Building): Keynote by Yashraj Narang, NVIDIA.')">
-                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">IRIM Robotics Days for Industry: The Future of Physical AI</h3>
                         </div>
+                        <a href="projects/capstone.html" class="px-3.5 py-2 rounded-lg bg-primary-500/15 border border-primary-500/40 text-xs font-mono text-primary-300 hover:bg-primary-500/25 hover:text-white transition">
+                            Project Page: Dex-WM &amp; VLA Critic &rarr;
+                        </a>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-primary-400">
-                            <span>Dec 2&ndash;3, 2026</span>
-                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">Klaus Building &middot; GT</span>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Presented our Capstone poster (<code>Closed-Loop 3D World Models &amp; &ge;1 Hz Safety Critics for Automated Clinical Pipetting</code>) during Georgia Tech IRIM's two-day Physical AI showcase featuring NVIDIA keynote speaker Yashraj Narang.
+                    </p>
+                    <div class="grid md:grid-cols-12 gap-4 items-stretch">
+                        <div class="md:col-span-5 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex flex-col" onclick="openLightbox('assets/gallery/irim_poster_siddhesh.jpg', 'IRIM Robotics Days (Dec 2–3, 2026): Presenting our Dex-WM + VLM Critic poster in Klaus Building.')">
+                            <img src="assets/gallery/irim_poster_siddhesh.jpg" alt="Siddhesh presenting Dex-WM VLA Critic poster at IRIM Robotics Days" class="w-full aspect-[3/4] object-cover object-top hover:opacity-90 transition">
+                            <span class="px-3 py-2 text-[11px] font-mono text-slate-400 border-t border-slate-800">Poster Presentation (Klaus Atrium)</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">IRIM Robotics Days: The Future of Physical AI</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed flex-grow">
-                            Presented our Capstone poster on 4-camera RGB world models and 1 Hz VLM safety critics during Georgia Tech IRIM's two-day Physical AI showcase featuring NVIDIA keynote Yashraj Narang.
-                        </p>
+                        <div class="md:col-span-7 grid sm:grid-cols-2 md:grid-cols-1 gap-4">
+                            <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex flex-col" onclick="openLightbox('assets/gallery/irim_poster_closeup.jpg', 'Poster Breakdown: Depth-Free 3D Reconstruction, DPI-Net World Model & Agentic VLM Rollback.')">
+                                <img src="assets/gallery/irim_poster_closeup.jpg" alt="Dex-WM VLA Critic poster close-up" class="w-full aspect-[4/3] object-cover hover:opacity-90 transition">
+                                <span class="px-3 py-2 text-[11px] font-mono text-slate-400 border-t border-slate-800">Poster Details &amp; Quantitative Benchmarks</span>
+                            </div>
+                            <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex flex-col" onclick="openLightbox('assets/gallery/irim_klaus_announcement.jpg', 'Klaus Building announcement screen for IRIM 2026 Robotics Days (Dec 2–3, 2026 · Yashraj Narang, NVIDIA).')">
+                                <img src="assets/gallery/irim_klaus_announcement.jpg" alt="Klaus Building IRIM Robotics Days announcement screen" class="w-full aspect-[4/3] object-cover hover:opacity-90 transition">
+                                <span class="px-3 py-2 text-[11px] font-mono text-slate-400 border-t border-slate-800">Event Screen: Dec 2&ndash;3, 2026 &middot; Keynote: Yashraj Narang (NVIDIA)</span>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <!-- 2. LIDAR Lab Dexterous Manipulation (Dec 3, 2026) -->
-                <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800/90" data-cat="labs">
-                    <div class="relative bg-black h-52">
-                        <video class="w-full h-full object-cover" controls muted loop playsinline preload="metadata" poster="assets/gallery/lidar_wuji_bimanual.jpg">
-                            <source src="assets/gallery/lidar_wuji_demo.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950/90 border-t border-slate-800">
-                        <img src="assets/gallery/lidar_wuji_bimanual.jpg" alt="Vega-U bimanual robot with Wuji hands" class="h-16 w-full object-cover rounded cursor-pointer hover:opacity-85 transition" onclick="openLightbox('assets/gallery/lidar_wuji_bimanual.jpg', 'LIDAR Lab (Dec 3, 2026): Vega-U bimanual robot + dual 20-DoF Wuji dexterous hands on clinical tabletop.')">
-                        <img src="assets/gallery/lidar_wuji_closeup.jpg" alt="Close-up of articulated Wuji hand grasp" class="h-16 w-full object-cover rounded cursor-pointer hover:opacity-85 transition" onclick="openLightbox('assets/gallery/lidar_wuji_closeup.jpg', 'LIDAR Lab (Dec 3, 2026): Articulated Wuji dexterous hand testing fragile lab grasps.')">
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-primary-400">
-                            <span>Dec 3, 2026</span>
-                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">GT LIDAR Lab</span>
+                <!-- 2. LIDAR Lab Hardware & Human Demonstrations (Dec 3, 2026) -->
+                <article id="event-lidar" class="gallery-item glass-card rounded-2xl p-6 sm:p-7 border border-slate-800/90 space-y-5 scroll-mt-24" data-cat="labs">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
+                                <span>Dec 3, 2026</span>
+                                <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">GT LIDAR Lab</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">GT LIDAR Lab: Vega-U, Dual Wuji Hands &amp; Unitree Inspire Demos</h3>
                         </div>
-                        <h3 class="text-base font-bold text-white">LIDAR Lab: Vega-U &amp; Dual Wuji Hands</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed flex-grow">
-                            Hands-on hardware sessions in Georgia Tech's LIDAR Lab testing 54-DoF bimanual coordination, teleoperation retargeting, and dexterous clinical lab tasks.
-                        </p>
+                        <a href="projects/capstone.html" class="px-3.5 py-2 rounded-lg bg-primary-500/15 border border-primary-500/40 text-xs font-mono text-primary-300 hover:bg-primary-500/25 hover:text-white transition">
+                            Project Page: Dex-WM &amp; VLA Critic &rarr;
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Lab hardware and teleoperation demonstrations inside Georgia Tech's LIDAR Lab featuring our 54-DoF Vega-U + dual 20-DoF Wuji clinical cell alongside Unitree + Inspire dexterous human demonstration runs.
+                    </p>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata" poster="assets/gallery/lidar_wuji_bimanual.jpg">
+                                <source src="assets/gallery/lidar_wuji_demo.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">Vega-U + Dual Wuji Hands Clinical Motion</div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/lidar_unitree_inspire_demo_1.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">Unitree + Inspire Hands Teleop Demo (0:20)</div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/lidar_unitree_inspire_demo_2.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">Unitree + Inspire Extended Manipulation (0:36)</div>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex items-center gap-3 p-2 hover:border-primary-500/40 transition" onclick="openLightbox('assets/gallery/lidar_wuji_bimanual.jpg', 'LIDAR Lab (Dec 3, 2026): Vega-U bimanual arms equipped with dual 20-DoF Wuji dexterous hands.')">
+                            <img src="assets/gallery/lidar_wuji_bimanual.jpg" alt="Vega-U bimanual robot" class="w-24 h-32 object-cover rounded-lg shrink-0">
+                            <div class="text-xs space-y-1 pr-2">
+                                <span class="font-mono text-primary-300 block">Bimanual Clinical Tabletop</span>
+                                <span class="text-slate-400">Vega-U 7-DoF arms with dual 20-DoF Wuji hands mounted over the Emory clinical cell.</span>
+                            </div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex items-center gap-3 p-2 hover:border-primary-500/40 transition" onclick="openLightbox('assets/gallery/lidar_wuji_closeup.jpg', 'LIDAR Lab (Dec 3, 2026): Close-up of the articulated 20-DoF Wuji dexterous hand.')">
+                            <img src="assets/gallery/lidar_wuji_closeup.jpg" alt="Wuji dexterous hand close-up" class="w-24 h-32 object-cover rounded-lg shrink-0">
+                            <div class="text-xs space-y-1 pr-2">
+                                <span class="font-mono text-primary-300 block">Wuji Dexterous Hand Close-Up</span>
+                                <span class="text-slate-400">Articulated 5-finger tendon-driven actuation used for fragile pipette &amp; tube grasps.</span>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <!-- 3. NVIDIA Robotics Day at GT (Oct 9, 2026) -->
-                <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800/90" data-cat="labs">
-                    <div class="relative bg-black h-52">
-                        <video class="w-full h-full object-cover" controls muted loop playsinline preload="metadata" poster="assets/gallery/nvidia_isaac_talk.jpg">
-                            <source src="assets/gallery/nvidia_gr00t_demo.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950/90 border-t border-slate-800">
-                        <img src="assets/gallery/nvidia_isaac_talk.jpg" alt="NVIDIA Robotics Day Isaac Lab & Isaac ROS presentation" class="h-16 w-full object-cover rounded cursor-pointer hover:opacity-85 transition" onclick="openLightbox('assets/gallery/nvidia_isaac_talk.jpg', 'NVIDIA Robotics Day at GT (Oct 9, 2026): Train and Deploy Contact-Rich Manipulation Skills with Isaac Lab & Isaac ROS (Dr. Kevin McFall).')">
-                        <img src="assets/gallery/nvidia_isaac_sim_hands_on.jpg" alt="Isaac Lab multi-arm hands-on workshop" class="h-16 w-full object-cover rounded cursor-pointer hover:opacity-85 transition" onclick="openLightbox('assets/gallery/nvidia_isaac_sim_hands_on.jpg', 'NVIDIA Robotics Day (Oct 9, 2026): Running live GPU-accelerated multi-arm simulation in Isaac Lab.')">
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-primary-400">
+                <!-- 3. NVIDIA GT Robotics Day (Oct 9, 2026) -->
+                <article id="event-nvidia" class="gallery-item glass-card rounded-2xl p-6 sm:p-7 border border-slate-800/90 space-y-5 scroll-mt-24" data-cat="labs">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
                             <span>Oct 9, 2026</span>
-                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">NVIDIA &middot; GT</span>
+                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">NVIDIA Robotics Day &middot; GT</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">NVIDIA Robotics Day &amp; GR00T / Isaac Lab</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed flex-grow">
-                            Attended Dr. Kevin McFall's Isaac Lab &amp; Isaac ROS contact-rich manipulation workshop at Georgia Tech, exploring multi-arm GPU simulation and GR00T foundation-policy demos.
-                        </p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">NVIDIA Robotics Day at Georgia Tech: Isaac Lab, Isaac ROS &amp; GR00T</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Attended Dr. Kevin McFall's hands-on workshop on training and deploying contact-rich manipulation skills with GPU-accelerated Isaac Lab, Isaac ROS, and live GR00T foundation-policy demonstrations.
+                    </p>
+                    <div class="grid sm:grid-cols-3 gap-5 items-stretch">
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/nvidia_gr00t_demo.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">GR00T Manipulation Demo (Live Talk)</div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex flex-col" onclick="openLightbox('assets/gallery/nvidia_isaac_talk.jpg', 'NVIDIA Robotics Day (Oct 9, 2026): Train and Deploy Contact-Rich Robot Manipulation Skills with Isaac Lab & Isaac ROS — Dr. Kevin McFall.')">
+                            <img src="assets/gallery/nvidia_isaac_talk.jpg" alt="Dr. Kevin McFall Isaac Lab and Isaac ROS talk" class="w-full aspect-[9/16] object-cover hover:opacity-90 transition">
+                            <span class="p-3 text-xs font-mono text-slate-300 border-t border-slate-800">Keynote: Isaac Lab &amp; Isaac ROS</span>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer flex flex-col" onclick="openLightbox('assets/gallery/nvidia_isaac_sim_hands_on.jpg', 'NVIDIA Robotics Day (Oct 9, 2026): Running parallel GPU-accelerated multi-arm simulation in Isaac Lab.')">
+                            <img src="assets/gallery/nvidia_isaac_sim_hands_on.jpg" alt="Isaac Lab hands-on multi-arm GPU simulation" class="w-full aspect-[9/16] object-cover hover:opacity-90 transition">
+                            <span class="p-3 text-xs font-mono text-slate-300 border-t border-slate-800">Hands-On Multi-Arm Sim</span>
+                        </div>
                     </div>
                 </article>
 
-                <!-- 4. Ha Lab Mocap + RAIL Lab HRI & Fleet (Nov 20 & Fall 2026) -->
-                <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800/90" data-cat="labs">
-                    <div class="relative bg-slate-950 h-52 cursor-pointer" onclick="openLightbox('assets/gallery/mocap_ha_lab.jpg', 'Ha Lab (Nov 20, 2026): Full-body optical motion-capture session recording 120 Hz sequences for CS 7496 inverse kinematics retargeting.')">
-                        <img src="assets/gallery/mocap_ha_lab.jpg" alt="Siddhesh wearing motion-capture markers in Prof. Ha's lab" class="w-full h-full object-cover object-top hover:opacity-90 transition">
-                    </div>
-                    <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950/90 border-t border-slate-800">
-                        <video class="h-16 w-full object-cover rounded bg-black" controls muted playsinline preload="metadata"><source src="assets/gallery/rail_stretch_room.mp4" type="video/mp4"></video>
-                        <video class="h-16 w-full object-cover rounded bg-black" controls muted playsinline preload="metadata"><source src="assets/gallery/rail_amazon_evo.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-primary-400">
-                            <span>Nov 20 &amp; Fall 2026</span>
-                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">Ha Lab &amp; RAIL Lab</span>
+                <!-- 4. RAIL Lab: HRI Study & Amazon Evo (Fall 2026) -->
+                <article id="event-hri-rail" class="gallery-item glass-card rounded-2xl p-6 sm:p-7 border border-slate-800/90 space-y-5 scroll-mt-24" data-cat="labs">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
+                                <span>Fall 2026</span>
+                                <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">GT RAIL Lab &middot; CS 7633</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">RAIL Lab: Beyond Words HRI Study &amp; New Amazon Evo Robot</h3>
                         </div>
-                        <h3 class="text-base font-bold text-white">Mocap Capture &amp; RAIL Lab HRI Suite</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed flex-grow">
-                            Suited up for 120 Hz optical motion capture in Prof. Sehoon Ha's lab, alongside running tabletop Stretch HRI user studies and testing mobile robots inside GT's RAIL Lab.
-                        </p>
+                        <a href="projects/hri.html" class="px-3.5 py-2 rounded-lg bg-primary-500/15 border border-primary-500/40 text-xs font-mono text-primary-300 hover:bg-primary-500/25 hover:text-white transition">
+                            Project Page: Beyond Words HRI Study &rarr;
+                        </a>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Behind the scenes inside Georgia Tech's RAIL Lab running our 112-trial <em>Beyond Words</em> verbal vs. gestural clarification user study on Hello Robot Stretch 2, plus checking out the new Amazon Evo mobile robot in the lab bay.
+                    </p>
+                    <div class="grid sm:grid-cols-3 gap-5">
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/hri_all_4_conditions_study.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">All 4 Study Conditions Walkthrough (4:12)</div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/rail_stretch_room.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">HRI Tabletop Study Arena &amp; Stretch Fleet</div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/rail_amazon_evo.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 text-xs font-mono text-slate-300">New Amazon Evo Robot in RAIL Lab</div>
+                        </div>
                     </div>
                 </article>
 
-                <!-- 5. Atlanta Autonomous Robots: Zoox & Serve (May & Nov 2026) -->
-                <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800/90" data-cat="atlanta">
-                    <div class="grid grid-cols-2 gap-0.5 bg-slate-950 h-52 shrink-0 overflow-hidden">
-                        <div class="h-full min-h-0 overflow-hidden">
-                            <img src="assets/gallery/zoox_atlanta.jpg" alt="Zoox autonomous robotaxi on 14th St in Midtown Atlanta" class="w-full h-full object-cover cursor-pointer hover:opacity-90 transition" onclick="openLightbox('assets/gallery/zoox_atlanta.jpg', 'Midtown Atlanta (Nov 19, 2026): Zoox bidirectional robotaxi navigating 14th St near Tech Square.')">
+                <!-- 5. Ha Lab Motion Capture Session (Nov 20, 2026) -->
+                <article id="event-ha-lab" class="gallery-item glass-card rounded-2xl p-6 sm:p-7 border border-slate-800/90 space-y-5 scroll-mt-24" data-cat="labs">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
+                                <span>Nov 20, 2026</span>
+                                <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">GT Ha Lab &middot; CS 7496</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">Ha Lab: Full-Body Optical Mocap Markers &amp; Capture</h3>
                         </div>
-                        <div class="h-full min-h-0 overflow-hidden">
-                            <img src="assets/gallery/serve_gt_campus.jpg" alt="Serve Robotics sidewalk delivery robot around Georgia Tech" class="w-full h-full object-cover cursor-pointer hover:opacity-90 transition" onclick="openLightbox('assets/gallery/serve_gt_campus.jpg', 'GT Campus / Midtown (May 13, 2026): Serve Robotics courier Clifford asking pedestrians to push the crosswalk button.')">
+                        <a href="projects/animation.html" class="px-3.5 py-2 rounded-lg bg-primary-500/15 border border-primary-500/40 text-xs font-mono text-primary-300 hover:bg-primary-500/25 hover:text-white transition">
+                            Project Page: Mocap Kinematics IK &rarr;
+                        </a>
+                    </div>
+                    <div class="grid md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-5 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-pointer" onclick="openLightbox('assets/gallery/mocap_ha_lab.jpg', 'Ha Lab (Nov 20, 2026): Wearing 120 Hz optical mocap markers on head, hands, waist, and feet with Prof. Sehoon Ha in the background.')">
+                            <img src="assets/gallery/mocap_ha_lab.jpg" alt="Siddhesh wearing optical mocap sensors in Prof. Sehoon Ha's lab" class="w-full aspect-[3/4] object-cover object-top hover:opacity-90 transition">
+                        </div>
+                        <div class="md:col-span-7 space-y-4">
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Suited up inside Prof. Sehoon Ha's optical motion-capture lab wearing rigid marker clusters across head, hands, waist, and feet to capture my own 120 Hz trajectory dataset (<code>Siddhesh.npy</code>).
+                            </p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                I used this exact capture sequence to benchmark raw markers, unconstrained PyBullet inverse kinematics (which bends limbs unnaturally to chase markers), and anatomically bounded + smoothed Twister IK in CS 7496.
+                            </p>
+                            <a href="projects/animation.html" class="inline-flex items-center gap-2 text-xs font-mono text-primary-400 hover:text-primary-300 font-semibold">
+                                View Side-by-Side Retargeting Video &rarr;
+                            </a>
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950/90 border-t border-slate-800 shrink-0">
-                        <video class="h-16 w-full object-cover rounded bg-black" controls muted playsinline preload="metadata"><source src="assets/gallery/zoox_atlanta.mp4" type="video/mp4"></video>
-                        <video class="h-16 w-full object-cover rounded bg-black" controls muted playsinline preload="metadata"><source src="assets/gallery/serve_gt_campus.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-primary-400">
+                </article>
+
+                <!-- 6. Robotics Around Atlanta (May & Nov 2026) -->
+                <article id="event-atlanta" class="gallery-item glass-card rounded-2xl p-6 sm:p-7 border border-slate-800/90 space-y-5 scroll-mt-24" data-cat="atlanta">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
                             <span>May 13 &amp; Nov 19, 2026</span>
-                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">Midtown Atlanta</span>
+                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">Midtown Atlanta &amp; GT</span>
                         </div>
-                        <h3 class="text-base font-bold text-white">Atlanta Street Autonomy: Zoox &amp; Serve</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed flex-grow">
-                            Nothing beats seeing embodied AI operate in your own neighborhood &mdash; catching Zoox's bidirectional robotaxis on 14th St and Serve Robotics sidewalk bots navigating GT crosswalks.
-                        </p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Robotics Around Atlanta</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Catching real-world autonomy in everyday Atlanta life &mdash; restaurant serving bots, a $100 interactive companion bot, Zoox's bidirectional robotaxis on 14th St, and Serve Robotics couriers around Georgia Tech's campus.
+                    </p>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Serving Robot (MUTE_IT) -->
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/serving_robot_muted.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 space-y-1">
+                                <div class="text-xs font-mono text-primary-300">Serving Robot (Muted)</div>
+                                <p class="text-xs text-slate-400 no-justify text-left">First encounter with an autonomous restaurant tray delivery bot in Atlanta.</p>
+                            </div>
+                        </div>
+                        <!-- Cute $100 Interactive Bot -->
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/cute_bot_100.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 space-y-1">
+                                <div class="text-xs font-mono text-primary-300">$100 Interactive Bot</div>
+                                <p class="text-xs text-slate-400 no-justify text-left">Expressive pocket companion robot reacting to touch and voice prompts.</p>
+                            </div>
+                        </div>
+                        <!-- Zoox Robotaxi -->
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata" poster="assets/gallery/zoox_atlanta.jpg">
+                                <source src="assets/gallery/zoox_atlanta.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono text-primary-300">Zoox Robotaxi &middot; Nov 19</span>
+                                    <button type="button" onclick="openLightbox('assets/gallery/zoox_atlanta.jpg', 'Midtown Atlanta (Nov 19, 2026): Zoox bidirectional robotaxi on 14th St.')" class="text-[11px] font-mono text-slate-400 hover:text-white"><i class="fas fa-image mr-1"></i>Photo</button>
+                                </div>
+                                <p class="text-xs text-slate-400 no-justify text-left">Bidirectional autonomous shuttle spotted cruising Midtown on 14th St.</p>
+                            </div>
+                        </div>
+                        <!-- Delivery Robot (Serve Robotics GT Campus) -->
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex flex-col">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata" poster="assets/gallery/serve_gt_campus.jpg">
+                                <source src="assets/gallery/delivery_gt_campus.mp4" type="video/mp4">
+                            </video>
+                            <div class="p-3 border-t border-slate-800 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono text-primary-300">Delivery Bot &middot; May 13</span>
+                                    <button type="button" onclick="openLightbox('assets/gallery/serve_gt_campus.jpg', 'GT Campus (May 13, 2026): Serve Robotics courier waiting at a pedestrian crosswalk.')" class="text-[11px] font-mono text-slate-400 hover:text-white"><i class="fas fa-image mr-1"></i>Photo</button>
+                                </div>
+                                <p class="text-xs text-slate-400 no-justify text-left">Serve sidewalk courier rolling across campus crosswalks near GT.</p>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <!-- 6. GT Drone Show + NYC Unitree G1 + Hospitality Bots (Sep 3 & Fall 2026) -->
-                <article class="gallery-item glass-card rounded-2xl overflow-hidden flex flex-col border border-slate-800/90" data-cat="beyond">
-                    <div class="relative bg-black h-52">
-                        <video class="w-full h-full object-cover" controls muted loop playsinline preload="metadata">
-                            <source src="assets/gallery/gt_buzz_drone_swarm.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1 p-1 bg-slate-950/90 border-t border-slate-800">
-                        <video class="h-16 w-full object-cover rounded bg-black" controls muted playsinline preload="metadata"><source src="assets/gallery/nyc_unitree_g1.mp4" type="video/mp4"></video>
-                        <video class="h-16 w-full object-cover rounded bg-black" controls muted playsinline preload="metadata"><source src="assets/gallery/serving_robot_demo.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="p-5 flex flex-col flex-grow space-y-2">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-primary-400">
-                            <span>Sep 3 &amp; Fall 2026</span>
-                            <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">GT Stadium &amp; NYC</span>
+                <!-- 7. NYC Unitree G1 "Rizzbot" Interaction & 8. GT Buzz Drone Swarm -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <article id="event-rizzbot" class="gallery-item glass-card rounded-2xl p-6 border border-slate-800/90 space-y-4 scroll-mt-24" data-cat="beyond">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
+                                <span>Fall 2026</span>
+                                <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">NYC Streets &middot; Sound On</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">NYC Street Encounter: Unitree G1 &ldquo;Rizzbot&rdquo;</h3>
                         </div>
-                        <h3 class="text-base font-bold text-white">300-Drone Buzz Show, Unitree G1 &amp; Service Bots</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed flex-grow">
-                            From Georgia Tech's 300-drone Buzz halftime show at the Sep 3 Colorado home opener to spotting a Unitree G1 humanoid in NYC and restaurant service robots in action.
+                        <div class="max-w-[270px] mx-auto rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                            <video class="w-full aspect-[9/16] bg-black" controls playsinline preload="metadata">
+                                <source src="assets/gallery/rizzbot_nyc_roast.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Ran into a cowboy-hatted Unitree G1 humanoid walking NYC sidewalks (kicks and all) &mdash; turn your volume up to hear it unpromptedly roast me in person.
                         </p>
-                    </div>
-                </article>
+                    </article>
+
+                    <article id="event-buzz-drones" class="gallery-item glass-card rounded-2xl p-6 border border-slate-800/90 space-y-4 scroll-mt-24" data-cat="beyond">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-primary-400">
+                                <span>Sep 3, 2026</span>
+                                <span class="px-2 py-0.5 rounded bg-primary-500/10 border border-primary-500/30">Bobby Dodd Stadium &middot; GT</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">300-Drone Buzz Halftime Show (GT vs. Colorado)</h3>
+                        </div>
+                        <div class="max-w-[270px] mx-auto rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                            <video class="w-full aspect-[9/16] bg-black" controls muted playsinline preload="metadata">
+                                <source src="assets/gallery/gt_buzz_drone_swarm.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Fall 2026 home opener under the lights at Bobby Dodd Stadium featuring a synchronized 300-drone swarm forming Georgia Tech's Buzz in midair.
+                        </p>
+                    </article>
+                </div>
             </div>
         </div>
     </section>
@@ -1162,84 +1327,6 @@
         <p>Built by Siddhesh Girase &middot; MS Robotics @ Georgia Tech</p>
     </footer>
 
-    <!-- Patent Deep-Dive Modal -->
-    <div id="patent-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md overflow-y-auto p-4 sm:p-8" onclick="if(event.target===this) closePatentModal()">
-        <div class="max-w-4xl mx-auto glass-card rounded-2xl border border-primary-500/40 p-6 sm:p-8 my-6 space-y-6 relative shadow-2xl">
-            <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
-                <div>
-                    <span class="text-xs font-mono text-primary-400">Indian Patent No. 503415 &middot; App. 201821002647 (Granted Jan 2024)</span>
-                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Local Positioning, Monitoring, Navigation &amp; Path Planning</h3>
-                </div>
-                <button type="button" onclick="closePatentModal()" class="w-9 h-9 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center shrink-0" aria-label="Close Patent Modal">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-                <a href="assets/patent/0_Patent_Certificate.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-500/15 border border-primary-500/40 text-xs font-mono text-primary-300 hover:bg-primary-500/25 hover:text-white transition">
-                    <i class="fas fa-certificate"></i> Official Patent Certificate (PDF)
-                </a>
-                <a href="assets/patent/201821002647_patent_specification.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 hover:border-primary-500/60 hover:text-white transition">
-                    <i class="fas fa-file-pdf text-primary-400"></i> Complete Patent Specification &amp; Drawings (PDF)
-                </a>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-                <div class="rounded-xl overflow-hidden bg-slate-950/80 border border-slate-800 flex flex-col">
-                    <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
-                        <source src="assets/patent/lps_v2_with_scenarios.mp4" type="video/mp4">
-                    </video>
-                    <div class="p-3.5 space-y-1 flex-grow">
-                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
-                            <span>LPS v2 Multi-Scenario Navigation</span>
-                            <a href="assets/patent/lps_v2_with_scenarios.mp4" download="lps_v2_with_scenarios.mp4" class="hover:text-white" title="Download video"><i class="fas fa-download"></i></a>
-                        </div>
-                        <p class="text-xs text-slate-400 prose-justify">Demonstrates overhead vision localization coordinating multiple agents through intersection conflicts and rerouting around dynamic obstacles.</p>
-                    </div>
-                </div>
-                <div class="rounded-xl overflow-hidden bg-slate-950/80 border border-slate-800 flex flex-col">
-                    <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
-                        <source src="assets/patent/virtual_line_tracer.mp4" type="video/mp4">
-                    </video>
-                    <div class="p-3.5 space-y-1 flex-grow">
-                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
-                            <span>Virtual Line Tracer</span>
-                            <a href="assets/patent/virtual_line_tracer.mp4" download="virtual_line_tracer.mp4" class="hover:text-white" title="Download video"><i class="fas fa-download"></i></a>
-                        </div>
-                        <p class="text-xs text-slate-400 prose-justify">Shows software-defined virtual paths driven from overhead camera feedback, eliminating brittle physical floor tape in warehouse aisles.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-                <div class="rounded-xl overflow-hidden bg-slate-950/80 border border-slate-800 flex flex-col">
-                    <a href="assets/patent/multibot_navigation_and_ui.jpeg" target="_blank" class="block">
-                        <img src="assets/patent/multibot_navigation_and_ui.jpeg" alt="Aerial camera multi-robot localization and navigation HUD" class="w-full h-48 object-cover hover:opacity-90 transition">
-                    </a>
-                    <div class="p-3.5 space-y-1 flex-grow">
-                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
-                            <span>Multi-Bot Localization &amp; Control HUD</span>
-                            <a href="assets/patent/multibot_navigation_and_ui.jpeg" download="multibot_navigation_and_ui.jpeg" class="hover:text-white" title="Download image"><i class="fas fa-download"></i></a>
-                        </div>
-                        <p class="text-xs text-slate-400 prose-justify">Real-time operator UI tracking robot pose IDs, assigned waypoints, and zone occupancy from ceiling camera streams.</p>
-                    </div>
-                </div>
-                <div class="rounded-xl overflow-hidden bg-slate-950/80 border border-slate-800 flex flex-col">
-                    <a href="assets/patent/simulation_of_path_vectors.jpeg" target="_blank" class="block">
-                        <img src="assets/patent/simulation_of_path_vectors.jpeg" alt="Vector field simulation of obstacle-avoidance paths" class="w-full h-48 object-cover hover:opacity-90 transition">
-                    </a>
-                    <div class="p-3.5 space-y-1 flex-grow">
-                        <div class="flex items-center justify-between text-xs font-mono text-primary-300">
-                            <span>Path Vector Field Simulation</span>
-                            <a href="assets/patent/simulation_of_path_vectors.jpeg" download="simulation_of_path_vectors.jpeg" class="hover:text-white" title="Download image"><i class="fas fa-download"></i></a>
-                        </div>
-                        <p class="text-xs text-slate-400 prose-justify">Potential/vector-field simulation verifying collision-free trajectories and dynamic rerouting before physical robot dispatch.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Image Lightbox Modal -->
     <div id="photo-lightbox" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeLightbox()">
         <div class="max-w-4xl w-full space-y-3 relative">
@@ -1270,19 +1357,6 @@
             link.addEventListener('click', () => menu.classList.add('hidden'));
         });
 
-        // Patent Deep-Dive Modal
-        function openPatentModal() {
-            const modal = document.getElementById('patent-modal');
-            modal.classList.remove('hidden');
-            document.body.classList.add('overflow-hidden');
-        }
-        function closePatentModal() {
-            const modal = document.getElementById('patent-modal');
-            modal.querySelectorAll('video').forEach(v => v.pause());
-            modal.classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-        }
-
         // Gallery Filter Tabs
         function filterGallery(cat, btnEl) {
             document.querySelectorAll('#gallery .tab-btn').forEach(b => b.classList.remove('active'));
@@ -1310,7 +1384,6 @@
         }
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closePatentModal();
                 closeLightbox();
             }
         });
