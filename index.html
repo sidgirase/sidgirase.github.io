@@ -168,9 +168,6 @@
                     <a href="#research" class="px-6 py-3 bg-transparent border-2 border-primary-500 text-primary-400 font-semibold rounded-lg hover:bg-primary-500/10 transition flex items-center gap-2">
                         <i class="fas fa-flask"></i> Research
                     </a>
-                    <a href="https://drive.google.com/drive/folders/1Ki26BNDWec4igwsTO78PzIGS0P2pWPAz" target="_blank" class="px-5 py-3 bg-slate-800/80 border border-slate-700 text-slate-200 font-medium rounded-lg hover:border-primary-500/60 hover:text-white transition flex items-center gap-2">
-                        <i class="fab fa-google-drive text-primary-400"></i> Work Archive
-                    </a>
                 </div>
 
                 <!-- Social Links -->
@@ -427,19 +424,19 @@
 
                 <!-- 6. CS 8803-VLM -->
                 <article id="vlm" class="glass-card rounded-2xl overflow-hidden flex flex-col hover:border-primary-500/50 transition scroll-mt-24">
-                    <div class="aspect-video bg-slate-900 border-b border-slate-800 flex flex-col items-center justify-center p-6 text-center">
-                        <i class="fas fa-layer-group text-4xl text-purple-400 mb-3"></i>
-                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40">36 PACE Runs &middot; 10.3 GB on HF Hub</span>
-                    </div>
+                    <a href="projects/vlm.html" class="block aspect-video bg-white relative overflow-hidden group">
+                        <img src="assets/images/vlm/training_loss_36.png" alt="InternVL3-2B and SmolVLM2-2.2B 36-run LoRA training curves" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 text-xs font-mono px-2.5 py-1 rounded-full bg-slate-950/90 text-purple-300 border border-purple-500/40">66 PACE Runs &middot; LR Audit</span>
+                    </a>
                     <div class="p-6 flex flex-col flex-grow">
                         <h3 class="text-xl font-bold text-white mb-2">
                             <a href="projects/vlm.html" class="hover:text-primary-400 transition">Where Should the Gradient Go? (VLM LoRA)</a>
                         </h3>
                         <p class="text-slate-400 text-sm mb-4 flex-grow">
-                            Matched-budget vision vs. language LoRA placement across 36 PACE-ICE runs on InternVL3-2B and SmolVLM2-2.2B.
+                            Matched-budget vision vs. language LoRA across 66 PACE-ICE runs on InternVL3-2B &amp; SmolVLM2-2.2B, uncovering LR sensitivity behind apparent placement gaps.
                         </p>
                         <div class="flex flex-wrap gap-2 text-xs font-mono text-primary-400 mb-4">
-                            <span>#VLM</span><span>#LoRA</span><span>#PACE</span>
+                            <span>#VLM</span><span>#LoRA</span><span>#PACE-ICE</span>
                         </div>
                         <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
                             <a href="https://github.com/sidgirase/wstgg" target="_blank" class="text-slate-300 hover:text-white transition flex items-center gap-1.5">
@@ -652,15 +649,80 @@
             </h2>
 
             <div class="space-y-5">
-                <div class="glass-card p-6 rounded-xl border-l-4 border-primary-500 relative">
+                <div class="glass-card p-6 rounded-xl border-l-4 border-primary-500 relative space-y-5">
                     <div class="absolute top-4 right-4 text-xs font-bold px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/50 flex items-center">
-                        <i class="fas fa-check-circle mr-1.5"></i> Granted
+                        <i class="fas fa-check-circle mr-1.5"></i> Patent No. 503415 &middot; Granted
                     </div>
-                    <div class="pr-24">
+                    <div class="pr-40 sm:pr-48">
                         <h3 class="text-lg font-bold text-white">Patent: Local Positioning, Monitoring, Navigation and Path Planning</h3>
                         <p class="text-primary-400 text-sm mb-1">Indian Patent Application No. 201821002647 (Granted Jan 2024)</p>
                         <p class="text-slate-500 text-xs italic mb-2">Authors: Prof. Milind Patwardhan, Nikhil Mahajan, Jairaj Jangle, Siddhesh Girase, Anant Gavali</p>
                         <p class="text-slate-400 text-sm">Co-invented a vision-based navigation system using aerial camera feeds for multi-robot path planning and dynamic obstacle avoidance without physical line tracing or costly onboard sensors.</p>
+                    </div>
+
+                    <!-- Documents & System Demos -->
+                    <div class="pt-4 border-t border-slate-800/80 space-y-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="assets/patent/0_Patent_Certificate.pdf" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-primary-500/10 border border-primary-500/35 text-xs font-mono text-primary-300 hover:bg-primary-500/20 hover:text-white transition">
+                                <i class="fas fa-certificate"></i> Patent Certificate (PDF)
+                                <i class="fas fa-external-link-alt text-[10px] opacity-75"></i>
+                            </a>
+                            <a href="assets/patent/201821002647_patent_specification.pdf" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200 hover:border-primary-500/50 hover:text-white transition">
+                                <i class="fas fa-file-pdf text-primary-400"></i> Patent Specification &amp; Drawings (PDF)
+                                <i class="fas fa-external-link-alt text-[10px] opacity-75"></i>
+                            </a>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div class="rounded-xl overflow-hidden bg-slate-950/70 border border-slate-800">
+                                <a href="assets/patent/multibot_navigation_and_ui.jpeg" target="_blank" class="block">
+                                    <img src="assets/patent/multibot_navigation_and_ui.jpeg" alt="Aerial camera multi-robot localization and navigation HUD" class="w-full h-44 object-cover hover:opacity-90 transition">
+                                </a>
+                                <div class="px-3 py-2 flex items-center justify-between text-xs font-mono text-slate-400 border-t border-slate-800">
+                                    <span>Multi-Bot Navigation &amp; HUD</span>
+                                    <a href="assets/patent/multibot_navigation_and_ui.jpeg" download="multibot_navigation_and_ui.jpeg" class="text-primary-400 hover:text-white transition" title="Download image"><i class="fas fa-download"></i></a>
+                                </div>
+                            </div>
+                            <div class="rounded-xl overflow-hidden bg-slate-950/70 border border-slate-800">
+                                <a href="assets/patent/simulation_of_path_vectors.jpeg" target="_blank" class="block">
+                                    <img src="assets/patent/simulation_of_path_vectors.jpeg" alt="Vector field simulation of obstacle-avoidance paths" class="w-full h-44 object-cover hover:opacity-90 transition">
+                                </a>
+                                <div class="px-3 py-2 flex items-center justify-between text-xs font-mono text-slate-400 border-t border-slate-800">
+                                    <span>Path Vector Simulation</span>
+                                    <a href="assets/patent/simulation_of_path_vectors.jpeg" download="simulation_of_path_vectors.jpeg" class="text-primary-400 hover:text-white transition" title="Download image"><i class="fas fa-download"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <div class="rounded-xl overflow-hidden bg-slate-950/70 border border-slate-800">
+                                <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
+                                    <source src="assets/patent/lps_v2_with_scenarios.mp4" type="video/mp4">
+                                </video>
+                                <div class="px-3 py-2 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800">
+                                    <span class="truncate pr-2">LPS v2 Scenarios</span>
+                                    <a href="assets/patent/lps_v2_with_scenarios.mp4" download="lps_v2_with_scenarios.mp4" class="text-primary-400 hover:text-white transition shrink-0" title="Download video"><i class="fas fa-download"></i></a>
+                                </div>
+                            </div>
+                            <div class="rounded-xl overflow-hidden bg-slate-950/70 border border-slate-800">
+                                <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
+                                    <source src="assets/patent/virtual_line_tracer.mp4" type="video/mp4">
+                                </video>
+                                <div class="px-3 py-2 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800">
+                                    <span class="truncate pr-2">Virtual Line Tracer</span>
+                                    <a href="assets/patent/virtual_line_tracer.mp4" download="virtual_line_tracer.mp4" class="text-primary-400 hover:text-white transition shrink-0" title="Download video"><i class="fas fa-download"></i></a>
+                                </div>
+                            </div>
+                            <div class="rounded-xl overflow-hidden bg-slate-950/70 border border-slate-800">
+                                <video class="w-full aspect-video bg-black" controls preload="metadata" playsinline>
+                                    <source src="assets/patent/lps_v2_top_view_with_live_analysis.mp4" type="video/mp4">
+                                </video>
+                                <div class="px-3 py-2 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-800">
+                                    <span class="truncate pr-2">Top-View Live Analysis</span>
+                                    <a href="assets/patent/lps_v2_top_view_with_live_analysis.mp4" download="lps_v2_top_view_with_live_analysis.mp4" class="text-primary-400 hover:text-white transition shrink-0" title="Download video"><i class="fas fa-download"></i></a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -688,15 +750,25 @@
                     </div>
                 </div>
 
-                <div class="glass-card p-6 rounded-xl relative">
+                <div class="glass-card p-6 rounded-xl relative space-y-4">
                     <div class="absolute top-4 right-4 text-xs font-bold px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 border border-primary-500/50 flex items-center">
                         <i class="fas fa-check-circle mr-1.5"></i> Published
                     </div>
                     <div class="pr-24">
-                        <h3 class="text-lg font-bold text-white">Presence Detection and Home Automation Using Bluetooth</h3>
+                        <h3 class="text-lg font-bold text-white">
+                            <a href="https://www.ijircce.com/admin/main/storage/app/pdf/vkX1AIRi41o01dvBoujPAXtn29BS4fFGVmdEw63s.pdf" target="_blank" class="hover:text-primary-400 transition">
+                                Presence Detection and Home Automation Using Bluetooth
+                            </a>
+                        </h3>
                         <p class="text-primary-400 text-sm mb-1">IJIRCCE (Vol. 5, Issue 11, 2017)</p>
                         <p class="text-slate-500 text-xs italic mb-2">Authors: Siddhesh Girase, Rambabu Vatti, Divya Gurnani</p>
                         <p class="text-slate-400 text-sm">Designed an Arduino + HC-05 Bluetooth presence-detection system paired with a custom Android app to reduce standby appliance energy waste.</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-800/80">
+                        <a href="https://www.ijircce.com/admin/main/storage/app/pdf/vkX1AIRi41o01dvBoujPAXtn29BS4fFGVmdEw63s.pdf" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200 hover:border-primary-500/50 hover:text-white transition">
+                            <i class="fas fa-file-pdf text-primary-400"></i> Published Paper (IJIRCCE PDF)
+                            <i class="fas fa-external-link-alt text-[10px] opacity-75"></i>
+                        </a>
                     </div>
                 </div>
             </div>

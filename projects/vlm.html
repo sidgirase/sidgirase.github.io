@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Where Should the Gradient Go? (CS 8803-VLM) | Siddhesh Girase</title>
-    <meta name="description" content="CS 8803-VLM Fall 2026: Matched-budget LoRA placement across vision vs. language pathways in InternVL3-2B and SmolVLM2-2.2B.">
+    <meta name="description" content="CS 8803-VLM Fall 2026: Pre-training perception diagnostics & 66 matched-budget LoRA training runs across InternVL3-2B and SmolVLM2-2.2B.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sidgirase.github.io/projects/vlm.html">
+    <meta property="og:title" content="Where Should the Gradient Go? Matched-Budget LoRA Placement in Small VLMs">
+    <meta property="og:description" content="66 PACE-ICE runs testing vision vs. language LoRA placement at matched ~18M parameter budgets, uncovering LR sensitivity against frozen LLMs.">
+    <meta property="og:image" content="https://sidgirase.github.io/assets/images/vlm/training_loss_36.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,7 +42,7 @@
                     <i class="fab fa-github mr-1"></i> wstgg
                 </a>
                 <a href="https://huggingface.co/sidgirase/vlm-laneb-adapters" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-slate-800 text-amber-300 border border-slate-700 hover:border-primary-400 transition">
-                    🤗 Adapters
+                    🤗 36 Adapters (10.3 GB)
                 </a>
                 <a href="../assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="text-xs font-mono px-3 py-1.5 rounded bg-primary-600 text-white hover:bg-primary-500 transition">
                     <i class="fas fa-download mr-1"></i> Resume
@@ -46,44 +51,447 @@
         </div>
     </nav>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <!-- Header -->
         <header class="space-y-4">
-            <span class="px-2.5 py-1 text-xs font-mono rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40">CS 8803-VLM Fall 2026 &middot; 36 PACE-ICE Runs</span>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40">CS 8803-VLM Fall 2026 &middot; Georgia Tech</span>
+                <span class="px-2.5 py-1 rounded-full bg-primary-500/15 text-primary-300 border border-primary-500/40">66 PACE-ICE Runs &middot; ~63 GPU-hrs</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">InternVL3-2B &amp; SmolVLM2-2.2B</span>
+            </div>
             <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
-                Where Should the Gradient Go? Matched-Budget LoRA Placement in Small VLMs
+                Where Should the Gradient Go? Pre-Training Diagnostics for Matched-Budget LoRA Placement in Small VLMs
             </h1>
             <p class="text-lg text-slate-400 leading-relaxed">
-                Comparing vision-only vs. language-only LoRA adaptation under strictly matched trainable parameter budgets across InternVL3-2B and SmolVLM2-2.2B.
+                When adapting a compact ~2B VLM on a fixed ~18M LoRA parameter budget, should we fine-tune the <strong>vision encoder + connector</strong> or the <strong>language decoder</strong>? We tested whether an inference-only pre-training test predicts the winner across 66 cluster runs &mdash; and found an unexpected optimization pitfall masquerading as a placement gap.
             </p>
         </header>
 
-        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
-            <h2 class="text-2xl font-bold text-white">My Role (Lane B) &amp; Experimental Setup</h2>
-            <p>
-                When adapting a ~2B parameter VLM under a tight parameter budget, does LoRA belong on the vision encoder + connector or on the language decoder? I owned <strong>Lane B</strong> &mdash; building the 36-job parallel PACE-ICE SLURM training pipeline, matching parameter counts within 1.4% (<code>18.46M vs. 18.49M</code> on <strong>InternVL3-2B</strong>; <code>18.09M vs. 18.34M</code> on <strong>SmolVLM2-2.2B</strong>), and uploading all 36 checkpoints (10.3 GB) to Hugging Face Hub.
+        <!-- Key Numbers Strip -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-xl p-4 border-t-2 border-primary-500">
+                <p class="text-xs font-mono text-slate-400">Matched Budget</p>
+                <p class="text-2xl font-bold text-white mt-1">~18.1M&ndash;18.5M</p>
+                <p class="text-xs text-slate-400 mt-1">Vision vs. LM within <code>&le;1.41%</code></p>
+            </div>
+            <div class="glass-card rounded-xl p-4 border-t-2 border-purple-400">
+                <p class="text-xs font-mono text-slate-400">Total Cluster Runs</p>
+                <p class="text-2xl font-bold text-white mt-1">66 Runs</p>
+                <p class="text-xs text-slate-400 mt-1">36 main grid + 30 post-audit LR sweep</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 border-t-2 border-cyan-400">
+                <p class="text-xs font-mono text-slate-400">Perception Error Share (p)</p>
+                <p class="text-2xl font-bold text-white mt-1">0.14 &ndash; 0.22</p>
+                <p class="text-xs text-slate-400 mt-1">Below <code>0.5</code> on 6/6 pairs (&rarr; Language)</p>
+            </div>
+            <div class="glass-card rounded-xl p-4 border-t-2 border-amber-400">
+                <p class="text-xs font-mono text-slate-400">InternVL3 Gap After LR Sweep</p>
+                <p class="text-2xl font-bold text-white mt-1">+0.3 &ndash; +1.5 pp</p>
+                <p class="text-xs text-slate-400 mt-1">Collapses from <code>+8.8 / +11.3 pp</code> at <code>2e-4</code></p>
+            </div>
+        </section>
+
+        <!-- 1. Pipeline Architecture & My Ownership (Lane B) -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 text-slate-300 leading-relaxed">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-bold text-white">1. Three-Lane Framework &amp; What I Owned (Lane B)</h2>
+                <p>
+                    Training both vision and language sides doubles compute, so practitioners usually default to LLM LoRA by habit. Before writing a single line of training code, we split our workflow into three strict, auditable lanes over frozen 500-item evaluation splits (seed <code>8803</code>). I owned <strong>Lane B</strong>: building the PACE-ICE SLURM parallel training pipeline, enforcing held-out AI2D diagram isolation, running all 36 matched-budget training jobs (<code>r=16</code> LM vs. solver-matched <code>r=41 / r=33</code> Vision+Connector), and publishing the 10.3 GB checkpoint suite to Hugging Face Hub.
+                </p>
+            </div>
+
+            <!-- Inline SVG Pipeline Diagram -->
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 overflow-x-auto">
+                <svg viewBox="0 0 920 205" class="w-full min-w-[680px] h-auto" role="img" aria-label="Preregistered three-lane experimental pipeline">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#5eead4"/>
+                        </marker>
+                    </defs>
+                    <!-- Lane A Box 1 -->
+                    <rect x="10" y="20" width="200" height="135" rx="10" fill="#082f49" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="24" y="44" fill="#7dd3fc" font-family="Fira Code, monospace" font-size="12" font-weight="600">LANE A &middot; 3-WAY DIAGNOSIS</text>
+                    <text x="24" y="68" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">1. Image + Question</text>
+                    <text x="24" y="88" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">2. Oracle Text + Question</text>
+                    <text x="24" y="108" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">3. Question Only (Shortcuts)</text>
+                    <text x="24" y="136" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10.5">500 frozen items/task</text>
+
+                    <!-- Arrow 1 -->
+                    <line x1="210" y1="88" x2="238" y2="88" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <!-- Lane A Box 2 -->
+                    <rect x="242" y="20" width="190" height="135" rx="10" fill="#082f49" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="256" y="44" fill="#7dd3fc" font-family="Fira Code, monospace" font-size="12" font-weight="600">ATTRIBUTION RULE</text>
+                    <text x="256" y="72" fill="#f8fafc" font-family="Fira Code, monospace" font-size="12">p = |P| / (|P| + |R|)</text>
+                    <text x="256" y="96" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">p &gt; 0.5 &rarr; Vision LoRA</text>
+                    <text x="256" y="116" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">p &le; 0.5 &rarr; Language LoRA</text>
+                    <text x="256" y="138" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10.5">p = 0.14&ndash;0.18 (6/6 LM)</text>
+
+                    <!-- Arrow 2 -->
+                    <line x1="432" y1="88" x2="460" y2="88" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <!-- Lane B Box (Highlighted as Sid's ownership) -->
+                    <rect x="464" y="14" width="228" height="147" rx="10" fill="#042f2e" fill-opacity="0.85" stroke="#2dd4bf" stroke-width="2.2"/>
+                    <rect x="598" y="22" width="84" height="18" rx="4" fill="#14b8a6" fill-opacity="0.22" stroke="#2dd4bf" stroke-width="1"/>
+                    <text x="640" y="34" text-anchor="middle" fill="#5eead4" font-family="Fira Code, monospace" font-size="9.5" font-weight="600">MY LANE</text>
+                    <text x="478" y="44" fill="#5eead4" font-family="Fira Code, monospace" font-size="12" font-weight="600">LANE B &middot; MATCHED LoRA</text>
+                    <text x="478" y="69" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">Vision+Conn: r=41 / r=33</text>
+                    <text x="478" y="89" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">Language: r=16 (18.1&ndash;18.5M)</text>
+                    <text x="478" y="109" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">36 SLURM jobs (3 seeds) &rarr; HF</text>
+                    <text x="478" y="129" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">+ 30 LR sweep runs (5e-5..4e-4)</text>
+                    <text x="478" y="149" fill="#5eead4" font-family="Fira Code, monospace" font-size="10.5">&le;1.41% parameter delta</text>
+
+                    <!-- Arrow 3 -->
+                    <line x1="692" y1="88" x2="720" y2="88" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+
+                    <!-- Lane C Box -->
+                    <rect x="724" y="20" width="186" height="135" rx="10" fill="#1e1b4b" fill-opacity="0.65" stroke="#a78bfa" stroke-width="1.5"/>
+                    <text x="738" y="44" fill="#c4b5fd" font-family="Fira Code, monospace" font-size="12" font-weight="600">LANE C &middot; EVAL &amp; AUDIT</text>
+                    <text x="738" y="68" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">Merged ckpt, 5% num. tol.</text>
+                    <text x="738" y="88" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">10k paired bootstrap CIs</text>
+                    <text x="738" y="108" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">Fix / Break vs. untrained</text>
+                    <text x="738" y="128" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">SHA-256 L40S provenance</text>
+                    <text x="738" y="146" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10.5">3,000/3,000 repro match</text>
+
+                    <!-- Bottom Footnote -->
+                    <text x="115" y="182" text-anchor="middle" fill="#64748b" font-family="Fira Code, monospace" font-size="10">Inference-only + 1,500-item audit</text>
+                    <text x="578" y="182" text-anchor="middle" fill="#2dd4bf" font-family="Fira Code, monospace" font-size="10">bf16 &middot; eff batch 16 &middot; 500 steps &middot; 5.8&ndash;6.6 GB VRAM</text>
+                    <text x="817" y="182" text-anchor="middle" fill="#64748b" font-family="Fira Code, monospace" font-size="10">LR confounding check</text>
+                </svg>
+            </div>
+
+            <!-- Parameter Budget Table & Training Recipe -->
+            <div class="grid md:grid-cols-12 gap-6 items-center pt-1">
+                <div class="md:col-span-7 overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+                        <thead class="text-primary-400 font-mono border-b border-slate-700">
+                            <tr>
+                                <th class="py-2 pr-3">Model</th>
+                                <th class="py-2 pr-3">Language LoRA</th>
+                                <th class="py-2 pr-3">Vision + Conn LoRA</th>
+                                <th class="py-2">&Delta; Budget</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr>
+                                <td class="py-2.5 pr-3 font-semibold text-white">InternVL3-2B</td>
+                                <td class="py-2.5 pr-3"><code>r = 16</code> / 18.46M</td>
+                                <td class="py-2.5 pr-3"><code>r = 41</code> / 18.49M</td>
+                                <td class="py-2.5 text-primary-300 font-mono">0.16%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 pr-3 font-semibold text-white">SmolVLM2-2.2B</td>
+                                <td class="py-2.5 pr-3"><code>r = 16</code> / 18.09M</td>
+                                <td class="py-2.5 pr-3"><code>r = 33</code> / 18.34M</td>
+                                <td class="py-2.5 text-primary-300 font-mono">1.41%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="md:col-span-5 text-xs text-slate-400 bg-slate-950/70 rounded-xl p-4 border border-slate-800 space-y-1.5">
+                    <p class="font-mono text-primary-300 font-semibold">Strict Parameter &amp; Split Hygiene</p>
+                    <p>Because vision towers have fewer linear projections, <code>matcher.py</code> solved for exact integer vision ranks to keep budgets balanced within 1.5%. Training runs used <code>bf16</code>, answer-only CE loss (<code>logits_to_keep</code>), 500 steps, and explicitly excluded all 982 held-out <code>ai2d_test_ids.csv</code> diagrams.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Qualitative Perception vs. Reasoning Examples + Lane A Audit -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <h2 class="text-2xl font-bold text-white">2. Separating Seeing From Reasoning Before Training (Lane A)</h2>
+            <p class="text-slate-300 leading-relaxed">
+                Each of the 500 evaluation items per task was queried three ways: standard multimodal (Image + Question), Oracle Text substituting the image (OCR for InfographicVQA, ground-truth table for TabMWP, diagram annotations for AI2D), and Question-Only to isolate dataset shortcuts.
             </p>
-            <div class="overflow-x-auto pt-2">
+
+            <!-- Qualitative Diagnostic Pair -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-800 flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="w-36 sm:w-40 shrink-0 bg-white rounded-lg p-2">
+                        <img src="../assets/images/vlm/tabmwp_perception.png" alt="TabMWP stem-and-leaf perception failure example tabmwp-10461" class="w-full h-auto rounded">
+                    </div>
+                    <div class="space-y-1.5 text-sm">
+                        <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Perception-Limited &middot; tabmwp-10461</span>
+                        <h3 class="font-bold text-white">InternVL3-2B misreads visual spacing</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            In the image, InternVL3-2B merges two adjacent leaf digits <code>"6 7"</code> into <code>"67"</code> and gets the problem wrong. Given the exact oracle text table, it solves the question cleanly.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-800 flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="w-36 sm:w-40 shrink-0 bg-white rounded-lg p-2">
+                        <img src="../assets/images/vlm/tabmwp_reasoning.png" alt="TabMWP stem-and-leaf reasoning failure example tabmwp-14338" class="w-full h-auto rounded">
+                    </div>
+                    <div class="space-y-1.5 text-sm">
+                        <span class="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Reasoning-Limited &middot; tabmwp-14338</span>
+                        <h3 class="font-bold text-white">SmolVLM2 miscounts even with clean text</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Even when handed the exact text table without an image, SmolVLM2-2.2B counts the four <code>"2"</code> leaves as three &mdash; pointing directly to a language-side bottleneck.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lane A Attribution Table -->
+            <div class="overflow-x-auto pt-1">
                 <table class="w-full text-left text-xs sm:text-sm text-slate-300">
                     <thead class="text-primary-400 font-mono border-b border-slate-700">
-                        <tr><th class="py-2 pr-3">Model</th><th class="py-2 pr-3">Task</th><th class="py-2 pr-3">Untrained</th><th class="py-2 pr-3">Lang LoRA</th><th class="py-2 pr-3">Vision LoRA</th><th class="py-2">Gap [95% CI]</th></tr>
+                        <tr>
+                            <th class="py-2 pr-3">Model</th>
+                            <th class="py-2 pr-3">Task</th>
+                            <th class="py-2 pr-3">Shortcut</th>
+                            <th class="py-2 pr-3">Solved</th>
+                            <th class="py-2 pr-3">Perception (P)</th>
+                            <th class="py-2 pr-3">Reasoning (R)</th>
+                            <th class="py-2 pr-3">p<sub>reg</sub> [95% CI]</th>
+                            <th class="py-2">p<sub>audit</sub> [95% CI]</th>
+                        </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-800">
-                        <tr><td class="py-2 pr-3">InternVL3-2B</td><td class="py-2 pr-3">InfographicVQA</td><td class="py-2 pr-3">48.8</td><td class="py-2 pr-3">47.2</td><td class="py-2 pr-3">38.4</td><td class="py-2 text-primary-300 font-mono">+8.8 [+6.3, +11.3]</td></tr>
-                        <tr><td class="py-2 pr-3">InternVL3-2B</td><td class="py-2 pr-3">TabMWP</td><td class="py-2 pr-3">83.4</td><td class="py-2 pr-3">80.5</td><td class="py-2 pr-3">78.9</td><td class="py-2 text-slate-400 font-mono">+1.7 [-0.3, +3.7]</td></tr>
-                        <tr><td class="py-2 pr-3">InternVL3-2B</td><td class="py-2 pr-3">AI2D</td><td class="py-2 pr-3">76.8</td><td class="py-2 pr-3">76.3</td><td class="py-2 pr-3">65.0</td><td class="py-2 text-primary-300 font-mono">+11.3 [+8.2, +14.5]</td></tr>
-                        <tr><td class="py-2 pr-3">SmolVLM2-2.2B</td><td class="py-2 pr-3">InfographicVQA</td><td class="py-2 pr-3">24.6</td><td class="py-2 pr-3">33.1</td><td class="py-2 pr-3">32.9</td><td class="py-2 text-slate-400 font-mono">+0.2 [-2.0, +2.5]</td></tr>
-                        <tr><td class="py-2 pr-3">SmolVLM2-2.2B</td><td class="py-2 pr-3">TabMWP</td><td class="py-2 pr-3">40.2</td><td class="py-2 pr-3">67.5</td><td class="py-2 pr-3">59.9</td><td class="py-2 text-primary-300 font-mono">+7.6 [+4.9, +10.5]</td></tr>
-                        <tr><td class="py-2 pr-3">SmolVLM2-2.2B</td><td class="py-2 pr-3">AI2D</td><td class="py-2 pr-3">61.2</td><td class="py-2 pr-3">68.6</td><td class="py-2 pr-3">63.9</td><td class="py-2 text-primary-300 font-mono">+4.7 [+2.1, +7.4]</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">InternVL3-2B</td><td class="py-2 pr-3">InfographicVQA</td><td class="py-2 pr-3">10%</td><td class="py-2 pr-3">17%</td><td class="py-2 pr-3">37 (7%)</td><td class="py-2 pr-3">220 (44%)</td><td class="py-2 pr-3 font-mono">0.14 [0.10, 0.19]</td><td class="py-2 text-primary-300 font-mono">0.22 [0.15, 0.28]</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">InternVL3-2B</td><td class="py-2 pr-3">TabMWP</td><td class="py-2 pr-3">21%</td><td class="py-2 pr-3 text-primary-300">51%</td><td class="py-2 pr-3">17 (3%)</td><td class="py-2 pr-3">81 (16%)</td><td class="py-2 pr-3 font-mono">0.17 [0.10, 0.25]</td><td class="py-2 text-primary-300 font-mono">0.17 [0.10, 0.26]</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">InternVL3-2B</td><td class="py-2 pr-3">AI2D</td><td class="py-2 pr-3 text-amber-300">57%</td><td class="py-2 pr-3">9%</td><td class="py-2 pr-3">14 (3%)</td><td class="py-2 pr-3">73 (15%)</td><td class="py-2 pr-3 font-mono">0.16 [0.08, 0.24]</td><td class="py-2 text-primary-300 font-mono">0.20 [0.04, 0.36]</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">SmolVLM2-2.2B</td><td class="py-2 pr-3">InfographicVQA</td><td class="py-2 pr-3">11%</td><td class="py-2 pr-3">9%</td><td class="py-2 pr-3">47 (9%)</td><td class="py-2 pr-3">285 (57%)</td><td class="py-2 pr-3 font-mono">0.14 [0.11, 0.18]</td><td class="py-2 text-primary-300 font-mono">0.21 [0.15, 0.26]</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">SmolVLM2-2.2B</td><td class="py-2 pr-3">TabMWP</td><td class="py-2 pr-3">18%</td><td class="py-2 pr-3">14%</td><td class="py-2 pr-3">47 (9%)</td><td class="py-2 pr-3">243 (49%)</td><td class="py-2 pr-3 font-mono">0.16 [0.12, 0.21]</td><td class="py-2 text-primary-300 font-mono">0.16 [0.12, 0.21]</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">SmolVLM2-2.2B</td><td class="py-2 pr-3">AI2D</td><td class="py-2 pr-3 text-amber-300">55%</td><td class="py-2 pr-3">5%</td><td class="py-2 pr-3">25 (5%)</td><td class="py-2 pr-3">113 (23%)</td><td class="py-2 pr-3 font-mono">0.18 [0.12, 0.25]</td><td class="py-2 text-primary-300 font-mono">0.17 [0.07, 0.26]</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="text-sm text-slate-400 pt-2">
-                <strong>Key nuance:</strong> Four of six pairs met our pre-registered &gt;3 pt criterion in favor of language-side LoRA, though the Stage A perception ratio landed in the same range (<code>p = 0.14&ndash;0.18</code>) for all six pairs, so it cannot claim to discriminate between vision-favoring vs. language-favoring regimes.
+            <p class="text-sm text-slate-400">
+                Even after manually auditing all 1,500 oracle prompts (<code>p<sub>audit</sub> &isin; [0.16, 0.22]</code>) and checking with <code>Qwen2.5-7B-Instruct</code> (which solves 84.0%&ndash;88.1% of TabMWP <code>R</code> items from text), every upper confidence bound stayed below <code>0.36</code>. Because <code>p &lt; 0.5</code> across all 6 pairs, the preregistered rule selected Language LoRA 6/6 times &mdash; identical to an <em>always-language</em> heuristic.
             </p>
         </section>
 
+        <!-- 3. 36-Run Grid & Training Dynamics -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <h2 class="text-2xl font-bold text-white">3. Main 36-Run Grid (LR = 2e-4) &amp; Loss-Curve Clues</h2>
+            <p class="text-slate-300 leading-relaxed">
+                At <code>LR = 2&times;10<sup>-4</sup></code>, Language LoRA outperformed Vision LoRA by <code>&gt;3 pp</code> on 4 of 6 pairs. Plotting all 36 training loss curves immediately showed why InternVL3-2B lagged on the vision side: while <strong>SmolVLM2-2.2B</strong> converged cleanly for both placements, <strong>InternVL3-2B</strong> started near convergence and its <code>r=41</code> Vision LoRA training loss began <em>climbing</em> after step ~70&ndash;100 on InfographicVQA and AI2D.
+            </p>
+
+            <!-- Training Loss Figure from Report -->
+            <div class="rounded-xl overflow-hidden bg-slate-950/70 border border-slate-800 p-3 sm:p-4">
+                <div class="bg-white rounded-lg p-2">
+                    <img src="../assets/images/vlm/training_loss_36.png" alt="Training loss curves across all 36 grid runs showing InternVL3-2B Vision LoRA instability vs SmolVLM2 convergence" class="w-full h-auto rounded">
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+                    <span>Answer-token cross-entropy (25-step trailing mean across seeds 42&ndash;44; <span class="text-sky-400">Blue: Language LoRA</span>, <span class="text-orange-400">Orange: Vision LoRA</span>).</span>
+                </div>
+            </div>
+
+            <!-- Main Grid Accuracy SVG + Table -->
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 overflow-x-auto">
+                <svg viewBox="0 0 820 265" class="w-full min-w-[600px] h-auto" role="img" aria-label="Main 36-run grid accuracy vs untrained base models at LR=2e-4">
+                    <!-- Y-axis gridlines: y=215 is 0%, y=25 is 100% (scale 1.9 px per %) -->
+                    <text x="42" y="219" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">0%</text>
+                    <line x1="50" y1="215" x2="795" y2="215" stroke="#334155" stroke-width="1"/>
+                    <text x="42" y="171" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">25%</text>
+                    <line x1="50" y1="167.5" x2="795" y2="167.5" stroke="#1e293b" stroke-dasharray="4 4"/>
+                    <text x="42" y="124" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">50%</text>
+                    <line x1="50" y1="120" x2="795" y2="120" stroke="#1e293b" stroke-dasharray="4 4"/>
+                    <text x="42" y="76" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">75%</text>
+                    <line x1="50" y1="72.5" x2="795" y2="72.5" stroke="#1e293b" stroke-dasharray="4 4"/>
+                    <text x="42" y="29" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">100%</text>
+                    <line x1="50" y1="25" x2="795" y2="25" stroke="#1e293b" stroke-dasharray="4 4"/>
+
+                    <!-- Legend -->
+                    <rect x="240" y="4" width="11" height="11" rx="2" fill="#64748b"/>
+                    <text x="256" y="13" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Untrained Base</text>
+                    <rect x="370" y="4" width="11" height="11" rx="2" fill="#2dd4bf"/>
+                    <text x="386" y="13" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Language LoRA (2e-4)</text>
+                    <rect x="532" y="4" width="11" height="11" rx="2" fill="#fb923c"/>
+                    <text x="548" y="13" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">Vision LoRA (2e-4)</text>
+
+                    <!-- IV-Info: Base 48.8 (h=92.7, y=122.3), LM 47.2 (h=89.7, y=125.3), Vis 38.4 (h=73.0, y=142.0) -->
+                    <rect x="75" y="122.3" width="22" height="92.7" rx="2" fill="#64748b"/>
+                    <rect x="100" y="125.3" width="22" height="89.7" rx="2" fill="#2dd4bf"/>
+                    <rect x="125" y="142.0" width="22" height="73.0" rx="2" fill="#fb923c"/>
+                    <text x="111" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">IV &middot; InfoVQA</text>
+                    <text x="111" y="248" text-anchor="middle" fill="#5eead4" font-family="Fira Code, monospace" font-size="10">48.8 / 47.2 / 38.4</text>
+
+                    <!-- IV-Tab: Base 83.4 (y=56.5, h=158.5), LM 80.5 (y=62.0, h=153.0), Vis 78.9 (y=65.1, h=149.9) -->
+                    <rect x="195" y="56.5" width="22" height="158.5" rx="2" fill="#64748b"/>
+                    <rect x="220" y="62.0" width="22" height="153.0" rx="2" fill="#2dd4bf"/>
+                    <rect x="245" y="65.1" width="22" height="149.9" rx="2" fill="#fb923c"/>
+                    <text x="231" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">IV &middot; TabMWP</text>
+                    <text x="231" y="248" text-anchor="middle" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">83.4 / 80.5 / 78.9</text>
+
+                    <!-- IV-AI2D: Base 76.8 (y=69.1, h=145.9), LM 76.3 (y=70.0, h=145.0), Vis 65.0 (y=91.5, h=123.5) -->
+                    <rect x="315" y="69.1" width="22" height="145.9" rx="2" fill="#64748b"/>
+                    <rect x="340" y="70.0" width="22" height="145.0" rx="2" fill="#2dd4bf"/>
+                    <rect x="365" y="91.5" width="22" height="123.5" rx="2" fill="#fb923c"/>
+                    <text x="351" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">IV &middot; AI2D</text>
+                    <text x="351" y="248" text-anchor="middle" fill="#5eead4" font-family="Fira Code, monospace" font-size="10">76.8 / 76.3 / 65.0</text>
+
+                    <!-- Divider between IV and SV -->
+                    <line x1="418" y1="30" x2="418" y2="215" stroke="#475569" stroke-dasharray="3 3"/>
+
+                    <!-- SV-Info: Base 24.6 (y=168.3, h=46.7), LM 33.1 (y=152.1, h=62.9), Vis 32.9 (y=152.5, h=62.5) -->
+                    <rect x="445" y="168.3" width="22" height="46.7" rx="2" fill="#64748b"/>
+                    <rect x="470" y="152.1" width="22" height="62.9" rx="2" fill="#2dd4bf"/>
+                    <rect x="495" y="152.5" width="22" height="62.5" rx="2" fill="#fb923c"/>
+                    <text x="481" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">SV &middot; InfoVQA</text>
+                    <text x="481" y="248" text-anchor="middle" fill="#94a3b8" font-family="Fira Code, monospace" font-size="10">24.6 / 33.1 / 32.9</text>
+
+                    <!-- SV-Tab: Base 40.2 (y=138.6, h=76.4), LM 67.5 (y=86.8, h=128.2), Vis 59.9 (y=101.2, h=113.8) -->
+                    <rect x="565" y="138.6" width="22" height="76.4" rx="2" fill="#64748b"/>
+                    <rect x="590" y="86.8" width="22" height="128.2" rx="2" fill="#2dd4bf"/>
+                    <rect x="615" y="101.2" width="22" height="113.8" rx="2" fill="#fb923c"/>
+                    <text x="601" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">SV &middot; TabMWP</text>
+                    <text x="601" y="248" text-anchor="middle" fill="#5eead4" font-family="Fira Code, monospace" font-size="10">40.2 / 67.5 / 59.9</text>
+
+                    <!-- SV-AI2D: Base 61.2 (y=98.7, h=116.3), LM 68.6 (y=84.7, h=130.3), Vis 63.9 (y=93.6, h=121.4) -->
+                    <rect x="685" y="98.7" width="22" height="116.3" rx="2" fill="#64748b"/>
+                    <rect x="710" y="84.7" width="22" height="130.3" rx="2" fill="#2dd4bf"/>
+                    <rect x="735" y="93.6" width="22" height="121.4" rx="2" fill="#fb923c"/>
+                    <text x="721" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">SV &middot; AI2D</text>
+                    <text x="721" y="248" text-anchor="middle" fill="#5eead4" font-family="Fira Code, monospace" font-size="10">61.2 / 68.6 / 63.9</text>
+                </svg>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+                    <thead class="text-primary-400 font-mono border-b border-slate-700">
+                        <tr>
+                            <th class="py-2 pr-3">Model</th>
+                            <th class="py-2 pr-3">Task</th>
+                            <th class="py-2 pr-3">Base %</th>
+                            <th class="py-2 pr-3">LM %</th>
+                            <th class="py-2 pr-3">Vision %</th>
+                            <th class="py-2 pr-3">Gap [95% CI]</th>
+                            <th class="py-2 pr-3">Fixes (L / V)</th>
+                            <th class="py-2">Breaks (L / V)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        <tr><td class="py-2 pr-3 font-semibold text-white">InternVL3-2B</td><td class="py-2 pr-3">InfographicVQA</td><td class="py-2 pr-3">48.80</td><td class="py-2 pr-3">47.20</td><td class="py-2 pr-3">38.40</td><td class="py-2 pr-3 text-amber-300 font-mono">+8.80 [+6.33, +11.27]*</td><td class="py-2 pr-3 font-mono">24.0 / 23.0</td><td class="py-2 font-mono text-amber-300">32.0 / 75.0</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">InternVL3-2B</td><td class="py-2 pr-3">TabMWP</td><td class="py-2 pr-3">83.40</td><td class="py-2 pr-3">80.53</td><td class="py-2 pr-3">78.87</td><td class="py-2 pr-3 text-slate-400 font-mono">+1.67 [-0.33, +3.67]</td><td class="py-2 pr-3 font-mono">23.3 / 18.0</td><td class="py-2 font-mono">37.7 / 40.7</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">InternVL3-2B</td><td class="py-2 pr-3">AI2D</td><td class="py-2 pr-3">76.80</td><td class="py-2 pr-3">76.33</td><td class="py-2 pr-3">65.00</td><td class="py-2 pr-3 text-amber-300 font-mono">+11.33 [+8.20, +14.47]*</td><td class="py-2 pr-3 font-mono">31.7 / 25.3</td><td class="py-2 font-mono text-amber-300">34.0 / 84.3</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">SmolVLM2-2.2B</td><td class="py-2 pr-3">InfographicVQA</td><td class="py-2 pr-3">24.60</td><td class="py-2 pr-3">33.13</td><td class="py-2 pr-3">32.93</td><td class="py-2 pr-3 text-slate-400 font-mono">+0.20 [-2.00, +2.47]</td><td class="py-2 pr-3 font-mono">64.3 / 68.3</td><td class="py-2 font-mono">21.7 / 26.7</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">SmolVLM2-2.2B</td><td class="py-2 pr-3">TabMWP</td><td class="py-2 pr-3">40.20</td><td class="py-2 pr-3 text-primary-300">67.53</td><td class="py-2 pr-3">59.93</td><td class="py-2 pr-3 text-primary-300 font-mono">+7.60 [+4.87, +10.47]</td><td class="py-2 pr-3 font-mono text-primary-300">164.0 / 139.0</td><td class="py-2 font-mono">27.3 / 40.3</td></tr>
+                        <tr><td class="py-2 pr-3 font-semibold text-white">SmolVLM2-2.2B</td><td class="py-2 pr-3">AI2D</td><td class="py-2 pr-3">61.20</td><td class="py-2 pr-3 text-primary-300">68.60</td><td class="py-2 pr-3">63.93</td><td class="py-2 pr-3 text-primary-300 font-mono">+4.67 [+2.07, +7.40]</td><td class="py-2 pr-3 font-mono">61.3 / 57.7</td><td class="py-2 font-mono">24.3 / 44.0</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-xs text-slate-500 mt-2">*InternVL3-2B qualifying gaps at <code>2e-4</code> collapse below Criterion #2 (&gt;3 pp) in the post-audit LR sweep below; SmolVLM2-2.2B pairs were not LR-swept.</p>
+            </div>
+        </section>
+
+        <!-- 4. Post-Audit LR Sweep Discovery -->
+        <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 border-l-4 border-amber-400/80">
+            <div class="space-y-2">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-300">Core Empirical Twist</span>
+                <h2 class="text-2xl font-bold text-white">4. Post-Audit Learning-Rate Sweep (30 Additional Runs)</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    Seeing InternVL3-2B's vision loss climb at <code>2&times;10<sup>-4</sup></code>, we ran 30 follow-up L40S runs across <code>{5e-5, 1e-4, 4e-4}</code>. Between <code>5e-5</code> and <code>2e-4</code>, Language LoRA accuracy barely moved (&le;1.1 pp), whereas Vision LoRA collapsed by <code>8.8 pp</code> (InfoVQA) and <code>11.4 pp</code> (AI2D) at <code>2e-4</code> &mdash; proving that <strong>high learning-rate drift in a high-rank vision adapter fed into a frozen LLM can masquerade as an architectural placement gap</strong>.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-center">
+                <!-- LR Sweep SVG Line Chart -->
+                <div class="lg:col-span-6 rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+                    <svg viewBox="0 0 460 250" class="w-full h-auto" role="img" aria-label="InternVL3-2B accuracy vs learning rate showing Vision LoRA collapse at 2e-4 and 4e-4">
+                        <!-- Y grid: 25% at y=200, 85% at y=30 => 170px for 60% = 2.833 px/% -->
+                        <text x="38" y="204" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">25%</text>
+                        <line x1="45" y1="200" x2="435" y2="200" stroke="#334155"/>
+                        <text x="38" y="147" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">45%</text>
+                        <line x1="45" y1="143.3" x2="435" y2="143.3" stroke="#1e293b" stroke-dasharray="4 4"/>
+                        <text x="38" y="91" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">65%</text>
+                        <line x1="45" y1="86.7" x2="435" y2="86.7" stroke="#1e293b" stroke-dasharray="4 4"/>
+                        <text x="38" y="34" text-anchor="end" fill="#64748b" font-family="Fira Code, monospace" font-size="10">85%</text>
+                        <line x1="45" y1="30" x2="435" y2="30" stroke="#1e293b" stroke-dasharray="4 4"/>
+
+                        <!-- X ticks: 5e-5 (85), 1e-4 (195), 2e-4 (305), 4e-4 (415) -->
+                        <text x="85" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">5e-5</text>
+                        <text x="195" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">1e-4</text>
+                        <text x="305" y="220" text-anchor="middle" fill="#fbbf24" font-family="Fira Code, monospace" font-size="10.5">2e-4 (grid)</text>
+                        <text x="415" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Fira Code, monospace" font-size="10.5">4e-4</text>
+
+                        <!-- AI2D LM: (5e-5,76.7 -> 53.5), (1e-4,77.3 -> 51.8), (2e-4,76.3 -> 54.6) -->
+                        <polyline fill="none" stroke="#60a5fa" stroke-width="2.5" points="85,53.5 195,51.8 305,54.6"/>
+                        <circle cx="85" cy="53.5" r="4" fill="#60a5fa"/><circle cx="195" cy="51.8" r="4" fill="#60a5fa"/><circle cx="305" cy="54.6" r="4" fill="#60a5fa"/>
+
+                        <!-- AI2D Vision: (5e-5,76.4 -> 54.4), (1e-4,76.5 -> 54.1), (2e-4,65.0 -> 86.7) -->
+                        <polyline fill="none" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="6 4" points="85,54.4 195,54.1 305,86.7"/>
+                        <rect x="81.5" y="50.9" width="7" height="7" fill="#fb923c"/><rect x="191.5" y="50.6" width="7" height="7" fill="#fb923c"/><rect x="301.5" y="83.2" width="7" height="7" fill="#fb923c"/>
+
+                        <!-- InfoVQA LM: (5e-5,48.3 -> 134.0), (1e-4,47.2 -> 137.1), (2e-4,47.2 -> 137.1), (4e-4,42.7 -> 149.9) -->
+                        <polyline fill="none" stroke="#2dd4bf" stroke-width="2.5" points="85,134.0 195,137.1 305,137.1 415,149.9"/>
+                        <circle cx="85" cy="134.0" r="4" fill="#2dd4bf"/><circle cx="195" cy="137.1" r="4" fill="#2dd4bf"/><circle cx="305" cy="137.1" r="4" fill="#2dd4bf"/><circle cx="415" cy="149.9" r="4" fill="#2dd4bf"/>
+
+                        <!-- InfoVQA Vision: (5e-5,47.2 -> 137.1), (1e-4,45.7 -> 141.3), (2e-4,38.4 -> 162.0), (4e-4,29.3 -> 187.8) -->
+                        <polyline fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6 4" points="85,137.1 195,141.3 305,162.0 415,187.8"/>
+                        <rect x="81.5" y="133.6" width="7" height="7" fill="#f87171"/><rect x="191.5" y="137.8" width="7" height="7" fill="#f87171"/><rect x="301.5" y="158.5" width="7" height="7" fill="#f87171"/><rect x="411.5" y="184.3" width="7" height="7" fill="#f87171"/>
+
+                        <!-- Legend -->
+                        <line x1="55" y1="240" x2="72" y2="240" stroke="#60a5fa" stroke-width="2.5"/>
+                        <text x="76" y="243" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">AI2D LM</text>
+                        <line x1="138" y1="240" x2="155" y2="240" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <text x="159" y="243" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">AI2D Vis</text>
+                        <line x1="224" y1="240" x2="241" y2="240" stroke="#2dd4bf" stroke-width="2.5"/>
+                        <text x="245" y="243" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Info LM</text>
+                        <line x1="305" y1="240" x2="322" y2="240" stroke="#f87171" stroke-width="2.5" stroke-dasharray="4 3"/>
+                        <text x="326" y="243" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10">Info Vis</text>
+                    </svg>
+                </div>
+
+                <!-- LR Sweep Table -->
+                <div class="lg:col-span-6 overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="text-primary-400 font-mono border-b border-slate-700">
+                            <tr><th class="py-2 pr-2">Task</th><th class="py-2 pr-2">LR</th><th class="py-2 pr-2">LM %</th><th class="py-2 pr-2">Vis %</th><th class="py-2">Gap [95% CI]</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr><td class="py-2 pr-2">InfoVQA</td><td class="py-2 pr-2 font-mono">5e-5</td><td class="py-2 pr-2">48.3</td><td class="py-2 pr-2">47.2</td><td class="py-2 text-primary-300 font-mono">+1.1 [-0.9, +3.1]</td></tr>
+                            <tr><td class="py-2 pr-2">InfoVQA</td><td class="py-2 pr-2 font-mono">1e-4</td><td class="py-2 pr-2">47.2</td><td class="py-2 pr-2">45.7</td><td class="py-2 text-primary-300 font-mono">+1.5 [-0.7, +3.6]</td></tr>
+                            <tr class="bg-slate-900/60"><td class="py-2 pr-2">InfoVQA</td><td class="py-2 pr-2 font-mono text-amber-300">2e-4 (grid)</td><td class="py-2 pr-2">47.2</td><td class="py-2 pr-2">38.4</td><td class="py-2 text-amber-300 font-mono">+8.8 [+6.3, +11.3]</td></tr>
+                            <tr><td class="py-2 pr-2">InfoVQA</td><td class="py-2 pr-2 font-mono">4e-4</td><td class="py-2 pr-2">42.7</td><td class="py-2 pr-2 text-rose-400">29.3</td><td class="py-2 text-rose-400 font-mono">+13.4 [+10.5, +16.4]</td></tr>
+                            <tr><td class="py-2 pr-2">AI2D</td><td class="py-2 pr-2 font-mono">5e-5</td><td class="py-2 pr-2">76.7</td><td class="py-2 pr-2">76.4</td><td class="py-2 text-primary-300 font-mono">+0.3 [-1.5, +2.2]</td></tr>
+                            <tr><td class="py-2 pr-2">AI2D</td><td class="py-2 pr-2 font-mono">1e-4</td><td class="py-2 pr-2">77.3</td><td class="py-2 pr-2">76.5</td><td class="py-2 text-primary-300 font-mono">+0.8 [-1.4, +2.9]</td></tr>
+                            <tr class="bg-slate-900/60"><td class="py-2 pr-2">AI2D</td><td class="py-2 pr-2 font-mono text-amber-300">2e-4 (grid)</td><td class="py-2 pr-2">76.3</td><td class="py-2 pr-2">65.0</td><td class="py-2 text-amber-300 font-mono">+11.3 [+8.2, +14.5]</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Ablations, Reproducibility & Honest Assessment -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-white">5. Ablations, Provenance Checks &amp; Honest Takeaways</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="glass-card rounded-xl p-5 space-y-2">
+                    <h3 class="font-bold text-white">Per-Question Signal</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Even with <code>p &lt; 0.5</code> everywhere, across all 187 perception-limited items at <code>2e-4</code>, <code>LM - Vision = -0.4 pp</code> vs. <code>+4.2 pp</code> across 1,015 reasoning-limited items (mean contrast <code>5.6 pp</code> across all 6 pairs).
+                    </p>
+                </div>
+                <div class="glass-card rounded-xl p-5 space-y-2">
+                    <h3 class="font-bold text-white">Resolution Bottleneck</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Scaling InfographicVQA long-side input <code>384 &rarr; 768 &rarr; 1536 px</code> lifts InternVL3-2B from <code>32.0% &rarr; 46.4% &rarr; 56.4%</code> while <code>p</code> drops to <code>0.11</code> &mdash; proving seeing still constrains accuracy when <code>p</code> looks low.
+                    </p>
+                </div>
+                <div class="glass-card rounded-xl p-5 space-y-2">
+                    <h3 class="font-bold text-white">992-Cell Reading Probe</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Single-cell TabMWP lookup error rates were only <code>6.4%</code> (InternVL3-2B) and <code>6.6%</code> (SmolVLM2-2.2B), confirming TabMWP failures stem primarily from reasoning rather than OCR blindness.
+                    </p>
+                </div>
+                <div class="glass-card rounded-xl p-5 space-y-2">
+                    <h3 class="font-bold text-white">Hash-Verified Repro</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        Re-running InternVL3-2B AI2D from Hugging Face revision <code>ee371cc</code> matched checkpoint SHA-256 hashes and reproduced <code>3,000 / 3,000</code> answers identically on PACE L40S GPUs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 text-sm text-slate-300 leading-relaxed space-y-2">
+                <h3 class="font-bold text-white">What This Project Actually Proves (and Doesn't)</h3>
+                <p>
+                    We treat this work as a <strong>methodological partial success</strong>: we transparently retracted our earlier Criterion #2 claim for InternVL3-2B once the 30-run LR sweep revealed that high-rank vision adapters need gentler learning rates against frozen LLMs. Future work needs candidate tasks where audited <code>p &gt; 0.5</code> on disjoint diagnostic splits, plus matched LR sweeps on SmolVLM2-2.2B and direct comparison against gradient probes like Image-LoRA.
+                </p>
+            </div>
+        </section>
+
         <footer class="glass-card rounded-xl p-6 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            <strong class="text-white">Credits &amp; References:</strong> Joint CS 8803-VLM research with <strong>Frank Yang</strong> (Lane C evaluation &amp; audits), <strong>Yasmine Grane Belghmaidi</strong>, and <strong>Shreya Dimri</strong>; evaluated on the public <em>InfographicVQA</em>, <em>TabMWP</em>, and AllenAI <em>AI2D</em> benchmarks.
+            <strong class="text-white">Credits &amp; References:</strong> Joint CS 8803-VLM (Prof. Zsolt Kira, Georgia Tech Fall 2026) research by <strong>Yasmine Grane Belghmaidi</strong> (Lane A diagnosis &amp; 1,500-item oracle audit), <strong>Shreya Dimri</strong> (Lane B <code>LoRALinear</code>/matcher core &amp; Lane C init), <strong>Siddhesh Girase</strong> (Lane B PACE-ICE SLURM pipeline, split isolation, 36 production runs &amp; Hugging Face releases), and <strong>Frank Yang</strong> (Lane C eval, SHA-256 provenance, &amp; 30-run LR sweep). Benchmarks: <em>InfographicVQA</em>, <em>TabMWP</em>, AllenAI <em>AI2D</em>. Related work: Hu et al. (LoRA), Zhang et al. (MathVerse), Li et al. (CapGeo-Bench), Hayou et al. (PLoP), Luo et al. (Image-LoRA), Zhou et al. (CoVFT).
         </footer>
     </main>
 </body>
