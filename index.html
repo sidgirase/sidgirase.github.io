@@ -127,33 +127,34 @@
 
     <!-- Navigation -->
     <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0 flex flex-col items-start justify-center leading-tight">
-                    <a href="#" class="font-mono text-lg sm:text-xl font-bold text-primary-400 tracking-tighter hover:text-white transition leading-none">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center gap-4 lg:gap-8 h-16">
+                <div class="flex-shrink-0 flex items-center gap-2 sm:gap-2.5 min-w-0">
+                    <a href="#" class="font-mono text-[clamp(1rem,2vw,1.25rem)] font-bold text-primary-400 tracking-tighter hover:text-white transition whitespace-nowrap">
                         &lt;SG /&gt;
                     </a>
-                    <span class="mt-0.5 inline-block text-[10px] sm:text-xs font-mono px-1.5 py-0.5 rounded bg-primary-500/10 text-primary-300 border border-primary-500/30 leading-tight whitespace-nowrap">
+                    <span class="inline-block text-[clamp(0.6rem,1.05vw,0.75rem)] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-primary-500/10 text-primary-300 border border-primary-500/30 whitespace-nowrap">
                         MS Robotics @ GT &middot; Class of 2027
                     </span>
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-7">
-                    <a href="#about" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">About</a>
-                    <a href="#research" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Research</a>
-                    <a href="#experience" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Experience</a>
-                    <a href="#coursework" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Coursework</a>
-                    <a href="#publications" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Publications</a>
-                    <a href="#gallery" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition">Gallery</a>
-                    <a href="assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="nav-link text-sm font-medium text-primary-300 hover:text-white transition flex items-center gap-1.5">
-                        <i class="fas fa-download text-xs"></i> Resume
+                <div class="hidden lg:flex items-center gap-[clamp(0.65rem,1.35vw,1.4rem)]">
+                    <a href="#about" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">About</a>
+                    <a href="#research" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Research</a>
+                    <a href="#experience" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Experience</a>
+                    <a href="#coursework" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Coursework</a>
+                    <a href="#publications" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Publications</a>
+                    <a href="#gallery" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Gallery</a>
+                    <a href="#hobbies" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-amber-400 hover:text-amber-300 transition whitespace-nowrap">Bonus!</a>
+                    <a href="assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-primary-300 hover:text-white transition flex items-center gap-1 whitespace-nowrap">
+                        <i class="fas fa-download text-[10px]"></i> Resume
                     </a>
-                    <a href="#contact" class="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-500 transition shadow-lg shadow-primary-500/20">Contact</a>
+                    <a href="#contact" class="px-3 xl:px-4 py-1.5 xl:py-2 text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-white bg-primary-600 rounded-md hover:bg-primary-500 transition shadow-lg shadow-primary-500/20 whitespace-nowrap">Contact</a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <!-- Mobile / Tablet Menu Button -->
+                <div class="lg:hidden flex items-center flex-shrink-0">
                     <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle menu">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
@@ -161,8 +162,8 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden glass-card absolute w-full border-t border-slate-700">
+        <!-- Mobile / Tablet Menu Panel -->
+        <div id="mobile-menu" class="hidden lg:hidden glass-card absolute w-full border-t border-slate-700">
             <div class="px-3 pt-2 pb-4 space-y-1">
                 <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">About</a>
                 <a href="#research" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Research</a>
@@ -170,6 +171,7 @@
                 <a href="#coursework" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Coursework</a>
                 <a href="#publications" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Publications</a>
                 <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Gallery</a>
+                <a href="#hobbies" class="block px-3 py-2 rounded-md text-base font-medium text-amber-400 hover:text-amber-300 hover:bg-slate-800">Bonus!</a>
                 <a href="assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="block px-3 py-2 rounded-md text-base font-medium text-primary-300 hover:text-white hover:bg-slate-800"><i class="fas fa-download mr-1.5 text-xs"></i>Resume</a>
                 <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-primary-400 hover:text-primary-300">Contact</a>
             </div>
@@ -1274,7 +1276,7 @@
     </section>
 
     <!-- Hobbies Section -->
-    <section id="hobbies" class="py-16">
+    <section id="hobbies" class="py-16 scroll-mt-20">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold text-white mb-10 flex items-center">
                 <span class="text-primary-500 mr-2 font-mono text-2xl">08.</span> Outside the Lab
