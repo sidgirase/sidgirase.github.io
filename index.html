@@ -121,65 +121,107 @@
             display: flex;
             width: max-content;
         }
+        /* Always-visible responsive top nav: 2 compact rows on phones, 1 row on >=960px */
+        .nav-shell {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.45rem;
+            padding-bottom: 0.4rem;
+            row-gap: 0.3rem;
+            column-gap: 0.25rem;
+        }
+        .nav-brand {
+            order: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            min-width: 0;
+        }
+        .nav-cta {
+            order: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+        .nav-links {
+            order: 3;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.25rem;
+            padding-top: 0.35rem;
+            border-top: 1px solid rgba(51, 65, 85, 0.55);
+        }
+        @media (min-width: 960px) {
+            .nav-shell {
+                flex-wrap: nowrap;
+                height: 4rem;
+                padding-top: 0;
+                padding-bottom: 0;
+                column-gap: clamp(1rem, 2.2vw, 2.5rem);
+            }
+            .nav-brand {
+                margin-right: auto;
+                gap: 0.65rem;
+            }
+            .nav-links {
+                order: 2;
+                width: auto;
+                padding-top: 0;
+                border-top: none;
+                justify-content: flex-end;
+                gap: clamp(0.65rem, 1.3vw, 1.4rem);
+            }
+            .nav-cta {
+                order: 3;
+                gap: clamp(0.65rem, 1.3vw, 1.4rem);
+            }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-primary-500 selection:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center gap-4 lg:gap-8 h-16">
-                <div class="flex-shrink-0 flex items-center gap-2 sm:gap-2.5 min-w-0">
-                    <a href="#" class="font-mono text-[clamp(1rem,2vw,1.25rem)] font-bold text-primary-400 tracking-tighter hover:text-white transition whitespace-nowrap">
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-slate-950/80 backdrop-blur-md" id="navbar">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+            <div class="nav-shell">
+                <div class="nav-brand">
+                    <a href="#" class="font-mono text-[clamp(0.85rem,2.4vw,1.25rem)] font-bold text-primary-400 tracking-tighter hover:text-white transition whitespace-nowrap">
                         &lt;SG /&gt;
                     </a>
-                    <span class="inline-block text-[clamp(0.6rem,1.05vw,0.75rem)] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-primary-500/10 text-primary-300 border border-primary-500/30 whitespace-nowrap">
+                    <span class="inline-block text-[clamp(0.5rem,2vw,0.75rem)] min-[960px]:text-[clamp(0.64rem,0.9vw,0.75rem)] font-mono px-1 sm:px-2 py-0.5 rounded bg-primary-500/10 text-primary-300 border border-primary-500/30 whitespace-nowrap">
                         MS Robotics @ GT &middot; Class of 2027
                     </span>
                 </div>
 
-                <!-- Desktop Menu -->
-                <div class="hidden lg:flex items-center gap-[clamp(0.65rem,1.35vw,1.4rem)]">
-                    <a href="#about" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">About</a>
-                    <a href="#research" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Research</a>
-                    <a href="#experience" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Experience</a>
-                    <a href="#coursework" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Coursework</a>
-                    <a href="#publications" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Publications</a>
-                    <a href="#gallery" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Gallery</a>
-                    <a href="#hobbies" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-amber-400 hover:text-amber-300 transition whitespace-nowrap">Bonus!</a>
-                    <a href="assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="nav-link text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-primary-300 hover:text-white transition flex items-center gap-1 whitespace-nowrap">
-                        <i class="fas fa-download text-[10px]"></i> Resume
+                <!-- Always-visible Navigation Links (auto-scaled per screen width) -->
+                <div class="nav-links">
+                    <a href="#about" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">About</a>
+                    <a href="#research" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Research</a>
+                    <a href="#experience" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Experience</a>
+                    <a href="#coursework" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Coursework</a>
+                    <a href="#publications" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Publications</a>
+                    <a href="#gallery" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-slate-300 hover:text-white transition whitespace-nowrap">Gallery</a>
+                    <a href="#hobbies" class="nav-link text-[clamp(0.6rem,2.4vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-amber-400 hover:text-amber-300 transition whitespace-nowrap">Bonus!</a>
+                </div>
+
+                <!-- Resume & Contact -->
+                <div class="nav-cta">
+                    <a href="assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="nav-link text-[clamp(0.58rem,2.2vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-primary-300 hover:text-white transition flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
+                        <i class="fas fa-download text-[8px] sm:text-[10px]"></i> Resume
                     </a>
-                    <a href="#contact" class="px-3 xl:px-4 py-1.5 xl:py-2 text-[clamp(0.75rem,0.95vw,0.875rem)] font-medium text-white bg-primary-600 rounded-md hover:bg-primary-500 transition shadow-lg shadow-primary-500/20 whitespace-nowrap">Contact</a>
+                    <a href="#contact" class="px-1.5 sm:px-2.5 min-[960px]:px-3.5 py-0.5 sm:py-1 min-[960px]:py-1.5 text-[clamp(0.58rem,2.2vw,0.82rem)] min-[960px]:text-[clamp(0.74rem,0.95vw,0.875rem)] font-medium text-white bg-primary-600 rounded-md hover:bg-primary-500 transition shadow-lg shadow-primary-500/20 whitespace-nowrap">Contact</a>
                 </div>
-
-                <!-- Mobile / Tablet Menu Button -->
-                <div class="lg:hidden flex items-center flex-shrink-0">
-                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle menu">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile / Tablet Menu Panel -->
-        <div id="mobile-menu" class="hidden lg:hidden glass-card absolute w-full border-t border-slate-700">
-            <div class="px-3 pt-2 pb-4 space-y-1">
-                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">About</a>
-                <a href="#research" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Research</a>
-                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Experience</a>
-                <a href="#coursework" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Coursework</a>
-                <a href="#publications" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Publications</a>
-                <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Gallery</a>
-                <a href="#hobbies" class="block px-3 py-2 rounded-md text-base font-medium text-amber-400 hover:text-amber-300 hover:bg-slate-800">Bonus!</a>
-                <a href="assets/Siddhesh_Girase_Resume.pdf" target="_blank" class="block px-3 py-2 rounded-md text-base font-medium text-primary-300 hover:text-white hover:bg-slate-800"><i class="fas fa-download mr-1.5 text-xs"></i>Resume</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-primary-400 hover:text-primary-300">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section with LinkedIn-Style Rolling Cover Banner & Composite Profile -->
-    <section class="pt-20 pb-16 relative overflow-hidden">
+    <section class="pt-24 min-[960px]:pt-20 pb-16 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
             <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl"></div>
             <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
@@ -1363,13 +1405,15 @@
             }
         });
 
-        // Mobile Menu Toggle
+        // Mobile Menu Toggle (no-op if always-visible nav is active)
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
-        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => menu.classList.add('hidden'));
-        });
+        if (btn && menu) {
+            btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => menu.classList.add('hidden'));
+            });
+        }
 
         // Gallery Filter Tabs
         function filterGallery(cat, btnEl) {
